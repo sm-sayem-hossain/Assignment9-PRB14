@@ -64,20 +64,27 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero Banner Section */}
-        <section className="relative overflow-hidden bg-[#F5F0E8]">
-          <div className="relative mx-auto flex min-h-[580px] max-w-7xl items-center px-6 py-20 lg:min-h-[640px] lg:px-10">
-            {/* Full-bleed background photograph */}
-            <div className="absolute inset-0 lg:left-[18%]">
-              <Image
-                src="/images/hero-wedding.jpg"
-                alt="Bride and groom standing beneath a floral wedding arch"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent lg:via-[#FAF7F2]/75" />
-            </div>
+        <section className="relative overflow-hidden bg-[#FAF7F2]">
+          {/* Edge-to-edge full-bleed background photograph */}
+          <div className="pointer-events-none absolute inset-0">
+            <Image
+              src="/images/hero-wedding.jpg"
+              alt="Bride and groom standing beneath a floral wedding arch"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[72%_center] lg:object-right"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, #FAF7F2 0%, rgba(250,247,242,0.94) 30%, rgba(250,247,242,0.68) 48%, rgba(250,247,242,0.12) 68%, rgba(250,247,242,0) 85%)",
+              }}
+            />
+          </div>
+
+          <div className="relative mx-auto flex min-h-[580px] max-w-7xl items-center px-6 py-20 lg:min-h-[660px] lg:px-10">
 
             {/* Hero Copy */}
             <motion.div
