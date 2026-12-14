@@ -230,7 +230,7 @@ export default function VendorAddServicePage() {
                 value={category}
                 onValueChange={(val) => setCategory(val as WeddingCategory)}
               >
-                <SelectTrigger className="h-11 bg-background">
+                <SelectTrigger className="!h-11 w-full bg-background">
                   <SelectValue placeholder="Choose category" />
                 </SelectTrigger>
                 <SelectContent>
