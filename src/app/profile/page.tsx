@@ -106,7 +106,7 @@ function ProfileForm({
 
   if (!isEditing) {
     return (
-      <div className="max-w-2xl rounded-xl bg-card p-8">
+      <div className="max-w-2xl rounded-xl bg-card p-5 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-5">
             <div className="relative h-20 w-20 overflow-hidden rounded-full bg-cream">
@@ -193,7 +193,7 @@ function ProfileForm({
   }
 
   return (
-    <div className="max-w-2xl rounded-xl bg-card p-8">
+    <div className="max-w-2xl rounded-xl bg-card p-5 sm:p-8">
       <div className="mb-6 flex items-center justify-between border-b border-border/60 pb-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
           Editing Profile

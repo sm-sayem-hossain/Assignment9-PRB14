@@ -94,9 +94,9 @@ export default function VendorOverviewPage() {
         </div>
       )}
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-2">
         {/* Recent Services */}
-        <div className="rounded-xl bg-card p-8">
+        <div className="rounded-xl bg-card p-5 sm:p-8">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-serif text-2xl font-medium text-foreground">
               Your Services
@@ -122,7 +122,7 @@ export default function VendorOverviewPage() {
               {services.slice(0, 4).map((srv) => (
                 <div
                   key={srv._id}
-                  className="flex items-center justify-between rounded-lg bg-background p-4"
+                  className="flex items-center justify-between gap-3 rounded-lg bg-background p-4"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-serif text-xl font-medium">
@@ -149,7 +149,7 @@ export default function VendorOverviewPage() {
         </div>
 
         {/* Recent Inquiries */}
-        <div className="rounded-xl bg-card p-8">
+        <div className="rounded-xl bg-card p-5 sm:p-8">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-serif text-2xl font-medium text-foreground">
               Booking Requests
@@ -170,7 +170,7 @@ export default function VendorOverviewPage() {
               {bookings.slice(0, 4).map((bk) => (
                 <div
                   key={bk._id}
-                  className="flex items-center justify-between rounded-lg bg-background p-4"
+                  className="flex items-center justify-between gap-3 rounded-lg bg-background p-4"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-serif text-xl font-medium">

@@ -106,7 +106,7 @@ function SignUpContent() {
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 py-14 lg:px-10">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-8 sm:px-6 sm:py-14 lg:px-10">
       <div className="grid w-full overflow-hidden rounded-xl bg-card shadow-[0_20px_60px_-24px_rgba(45,36,38,0.12)] lg:grid-cols-12">
         {/* Visual Editorial Left Panel */}
         <div className="relative hidden min-h-[600px] lg:col-span-5 lg:block">
@@ -134,11 +134,11 @@ function SignUpContent() {
         </div>
 
         {/* Form Panel */}
-        <div className="p-8 sm:p-12 lg:col-span-7">
+        <div className="p-6 sm:p-12 lg:col-span-7">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">
             Create Account
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-medium text-foreground">
+          <h1 className="mt-2 font-serif text-3xl font-medium text-foreground sm:text-4xl">
             Sign up for WedPlan
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">

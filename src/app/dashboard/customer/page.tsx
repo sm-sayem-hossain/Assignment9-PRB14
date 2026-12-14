@@ -105,7 +105,7 @@ export default function CustomerOverviewPage() {
       )}
 
       {/* Recent Booking Inquiries */}
-      <div className="mt-10 rounded-2xl bg-card p-8 shadow-[0_10px_30px_-20px_rgba(24,27,25,0.1)]">
+      <div className="mt-8 rounded-2xl bg-card p-5 shadow-[0_10px_30px_-20px_rgba(24,27,25,0.1)] sm:mt-10 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-foreground">
@@ -133,7 +133,7 @@ export default function CustomerOverviewPage() {
             <Skeleton className="h-14 w-full rounded-xl" />
           </div>
         ) : bookings.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center justify-between gap-5 rounded-2xl bg-[#F5F6F3] px-8 py-9 text-center sm:flex-row sm:text-left">
+          <div className="mt-6 flex flex-col items-center justify-between gap-5 rounded-2xl bg-[#F5F6F3] px-5 py-7 text-center sm:flex-row sm:px-8 sm:py-9 sm:text-left">
             <div>
               <p className="font-serif text-2xl text-foreground">
                 Begin building your wedding team

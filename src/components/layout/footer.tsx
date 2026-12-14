@@ -38,10 +38,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-auto bg-[#F7F8F6] pt-16 text-foreground">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <footer className="mt-auto bg-[#F7F8F6] pt-12 text-foreground sm:pt-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Botanical Emerald Inspiration Card (inspired by uploaded footer refs) */}
-        <div className="relative overflow-hidden rounded-3xl bg-[#1E352D] px-8 py-12 text-white sm:px-12 sm:py-14">
+        <div className="relative overflow-hidden rounded-3xl bg-[#1E352D] px-5 py-9 text-white sm:px-12 sm:py-14">
           <div
             className="pointer-events-none absolute inset-0"
             aria-hidden="true"
@@ -94,7 +94,7 @@ export function Footer() {
         </div>
 
         {/* Main Footer Columns */}
-        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-9 py-12 sm:gap-12 sm:py-16 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & Description */}
           <div className="space-y-4">
             <Link

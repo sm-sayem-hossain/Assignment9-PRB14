@@ -127,8 +127,8 @@ function BrowseServicesContent() {
   return (
     <main className="flex-1">
       {/* Page Header */}
-      <section className="bg-cream py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <section className="bg-cream py-10 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
             Curated Directory
           </p>
@@ -251,7 +251,7 @@ function BrowseServicesContent() {
       </section>
 
       {/* Listing Section */}
-      <section className="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-16">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
         {loading ? (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, idx) => (

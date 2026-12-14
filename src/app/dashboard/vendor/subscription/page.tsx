@@ -65,7 +65,7 @@ export default function VendorSubscriptionPage() {
 
       <div className="grid max-w-4xl gap-8 md:grid-cols-2">
         {/* Free Plan */}
-        <div className="flex flex-col rounded-xl bg-card p-8">
+        <div className="flex flex-col rounded-xl bg-card p-5 sm:p-8">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
             Starter Tier
           </p>
@@ -104,7 +104,7 @@ export default function VendorSubscriptionPage() {
         </div>
 
         {/* Premium Plan */}
-        <div className="flex flex-col rounded-xl bg-plum p-8 text-[#FAF7F2]">
+        <div className="flex flex-col rounded-xl bg-plum p-5 text-[#FAF7F2] sm:p-8">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#E0A79A]">
             Professional Tier
           </p>

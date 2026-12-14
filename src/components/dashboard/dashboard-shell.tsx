@@ -282,7 +282,7 @@ export function DashboardShell({
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Header */}
-        <header className="flex h-16 items-center justify-between bg-cream px-5 lg:hidden">
+        <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border/50 bg-cream/95 px-4 backdrop-blur-md lg:hidden">
           <Link href="/" className="font-serif text-2xl text-foreground">
             Wed<span className="italic font-normal text-primary">Plan</span>
           </Link>
@@ -309,9 +309,9 @@ export function DashboardShell({
           </Sheet>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10 lg:px-10 lg:py-12">
-          <div className="mb-10">
-            <h1 className="font-serif text-4xl font-medium tracking-tight text-foreground">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
+          <div className="mb-6 sm:mb-10">
+            <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               {title}
             </h1>
             {subtitle && (

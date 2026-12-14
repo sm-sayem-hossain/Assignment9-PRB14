@@ -129,36 +129,58 @@ export function CategoryMorphShowcase() {
         })}
       </div>
 
-      {/* Tablet & Mobile Grid Fallback */}
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:hidden">
-        {CATEGORY_DETAILS.map((cat, idx) => (
-          <Link
-            key={cat.title}
-            href={`/services?category=${encodeURIComponent(cat.title)}`}
-            className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E4E8E0] bg-white p-6"
-          >
-            <div>
-              <span className="font-serif text-sm font-semibold italic text-[#5B6049]">
-                0{idx + 1}
-              </span>
-              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-[#181B19]">
-                {cat.title}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#646A66]">
-                {cat.subtitle}
-              </p>
-            </div>
-            <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
-              <Image
-                src={cat.image}
-                alt={cat.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+      {/* Tablet & Mobile Interactive Grid */}
+      <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:hidden">
+        {CATEGORY_DETAILS.map((cat, idx) => {
+          const gradient = CARD_GRADIENTS[idx % CARD_GRADIENTS.length];
+          return (
+            <Link
+              key={cat.title}
+              href={`/services?category=${encodeURIComponent(cat.title)}`}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E4E8E0] bg-white p-5 transition-transform duration-300 active:scale-[0.985] sm:p-6"
+            >
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] opacity-75"
+                style={{
+                  backgroundImage: gradient,
+                  backgroundSize: "240% 240%",
+                  animation: "gradientShift 6s ease-in-out infinite",
+                  maskImage:
+                    "linear-gradient(to bottom, transparent 0%, black 48%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, transparent 0%, black 48%)",
+                }}
               />
-            </div>
-          </Link>
-        ))}
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-serif text-sm font-semibold italic text-[#5B6049]">
+                    0{idx + 1}
+                  </span>
+                  <span className="group/btn relative inline-flex items-center gap-1.5 overflow-hidden rounded-lg bg-[#1E352D] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+                    <span className="absolute -inset-[1px] translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+                    <span className="relative z-10">Explore</span>
+                    <ArrowRight className="relative z-10 h-3 w-3" />
+                  </span>
+                </div>
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-[#181B19]">
+                  {cat.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#646A66]">
+                  {cat.subtitle}
+                </p>
+              </div>
+              <div className="relative z-10 mt-5 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
+                <Image
+                  src={cat.image}
+                  alt={cat.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </>
   );

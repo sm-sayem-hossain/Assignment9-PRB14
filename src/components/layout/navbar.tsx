@@ -52,11 +52,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* Brand */}
         <Link
           href="/"
-          className="group flex items-baseline gap-1 font-serif text-3xl tracking-tight text-foreground"
+          className="group flex items-baseline gap-1 font-serif text-2xl tracking-tight text-foreground sm:text-3xl"
         >
           <span>Wed</span>
           <span className="italic font-normal text-primary transition-colors group-hover:text-foreground">
@@ -198,21 +198,32 @@ export function Navbar() {
                   Wed<span className="italic font-normal text-primary">Plan</span>
                 </SheetTitle>
               </SheetHeader>
-              <div className="mt-8 flex flex-col gap-5">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="text-base font-medium text-foreground/85 hover:text-primary"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+              <div className="mt-6 flex flex-col gap-2">
+                {navLinks.map((link) => {
+                  const active =
+                    link.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "rounded-xl px-3 py-2.5 text-base font-medium transition-colors active:bg-muted",
+                        active
+                          ? "bg-[#ECEFE9] text-[#1E352D]"
+                          : "text-foreground/85 hover:bg-muted/60 hover:text-primary"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
                 <div className="my-2 h-px bg-border" />
                 {user ? (
                   <>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 rounded-xl bg-[#ECEFE9]/65 p-3">
                       <Avatar className="h-9 w-9">
                         <AvatarImage src={user.image} alt={user.name} />
                         <AvatarFallback className="bg-primary/15 text-xs text-primary">
@@ -231,7 +242,7 @@ export function Navbar() {
                     <Link
                       href={dashboardHref}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2.5 text-sm font-medium text-foreground/85 hover:text-primary"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/85 transition-colors hover:bg-muted/60 hover:text-primary active:bg-muted"
                     >
                       <LayoutDashboard className="h-4 w-4 text-primary" />
                       Dashboard
@@ -239,7 +250,7 @@ export function Navbar() {
                     <Link
                       href="/profile"
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2.5 text-sm font-medium text-foreground/85 hover:text-primary"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/85 transition-colors hover:bg-muted/60 hover:text-primary active:bg-muted"
                     >
                       <Settings className="h-4 w-4 text-primary" />
                       Profile Settings
@@ -247,7 +258,7 @@ export function Navbar() {
                     <Button
                       variant="ghost"
                       onClick={handleLogout}
-                      className="justify-start px-0 text-destructive hover:bg-transparent hover:text-destructive"
+                      className="justify-start rounded-xl px-3 py-2.5 text-destructive hover:bg-destructive/10 hover:text-destructive"
                     >
                       <LogOut className="mr-2 h-4 w-4" />
                       Logout

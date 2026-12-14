@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -114,7 +113,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 -mt-8 sm:-mt-12"
+            className="relative z-10 -mt-4 sm:-mt-12"
           >
             <HeroCurvedGallery />
           </motion.div>
@@ -124,7 +123,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mx-auto -mt-16 max-w-2xl px-6 text-center sm:-mt-24"
+            className="relative z-10 mx-auto -mt-10 max-w-2xl px-4 text-center sm:-mt-24 sm:px-6"
           >
             <p className="mx-auto max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
               Discover vetted photographers, venues, decorators and more.
@@ -132,16 +131,16 @@ export default function HomePage() {
               one calm place.
             </p>
 
-            <div className="mx-auto mt-4 inline-flex items-center gap-4 rounded-2xl bg-[#181B19] p-1.5 pl-6 shadow-[0_22px_50px_-20px_rgba(24,27,25,0.45)]">
+            <div className="mx-auto mt-4 inline-flex max-w-full items-center gap-2.5 rounded-2xl bg-[#181B19] p-1.5 pl-4 shadow-[0_22px_50px_-20px_rgba(24,27,25,0.45)] sm:gap-4 sm:pl-6">
               <Link
                 href="/services"
-                className="text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:text-[#D7E2C8]"
+                className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:text-[#D7E2C8] sm:text-xs sm:tracking-[0.18em]"
               >
                 Explore Services
               </Link>
               <Link
                 href="#how-it-works"
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#181B19]"
+                className="group relative inline-flex items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-xl bg-white px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#181B19] sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.15em]"
               >
                 <span className="absolute -inset-[1px] translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
                 <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
@@ -151,7 +150,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-6 pt-1">
+            <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-3 pt-1 sm:gap-6">
               {[
                 {
                   value: platformStats ? String(platformStats.vendors) : "0",
@@ -192,7 +191,7 @@ export default function HomePage() {
           </motion.div>
 
           {/* Feature bar */}
-          <div className="relative z-10 mx-auto mt-14 max-w-6xl px-6 lg:px-10">
+          <div className="relative z-10 mx-auto mt-10 max-w-6xl px-4 sm:mt-14 sm:px-6 lg:px-10">
             <AnimatedContent
               distance={45}
               direction="vertical"
@@ -200,7 +199,7 @@ export default function HomePage() {
               ease="power3.out"
               stagger={0.08}
               threshold={0.1}
-              className="grid grid-cols-2 gap-y-8 rounded-2xl border border-border bg-card px-4 py-8 shadow-[0_26px_60px_-32px_rgba(30,27,24,0.22)] sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-border"
+              className="grid grid-cols-2 gap-x-4 gap-y-6 rounded-2xl border border-border bg-card px-3 py-6 shadow-[0_26px_60px_-32px_rgba(30,27,24,0.22)] sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-border sm:px-4 sm:py-8"
             >
               {HERO_FEATURES.map((feature) => (
                 <div
@@ -226,7 +225,7 @@ export default function HomePage() {
         </section>
 
         {/* Dynamic Section 2: Wedding Service Categories (Editorial Photographic Grid) */}
-        <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
           <EditorialReveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-primary">
@@ -252,8 +251,8 @@ export default function HomePage() {
         </section>
 
         {/* Dynamic Section 1: Featured Wedding Services */}
-        <section className="bg-cream py-24 lg:py-28">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <section className="bg-cream py-16 sm:py-24 lg:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <EditorialReveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-primary">
@@ -312,7 +311,7 @@ export default function HomePage() {
         </section>
 
         {/* Gallery Section — Sticky Curtain Base */}
-        <section className="sticky top-0 z-0 h-[110vh] min-h-[780px] w-full overflow-hidden">
+        <section className="sticky top-0 z-0 h-[76vh] min-h-[480px] w-full overflow-hidden sm:h-screen lg:h-[110vh] lg:min-h-[780px]">
           <DomeGallery
             fit={0.72}
             minRadius={540}
@@ -326,9 +325,9 @@ export default function HomePage() {
         {/* Additional Section: How WedPlan Works (Deep Botanical Emerald Contrast) */}
         <section
           id="how-it-works"
-          className="relative z-10 bg-[#1E352D] py-24 text-white lg:py-28"
+          className="relative z-10 bg-[#1E352D] py-16 text-white sm:py-24 lg:py-28"
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <EditorialReveal className="mx-auto max-w-2xl text-center">
               <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#D7E2C8]">
                 The Planning Journey
@@ -392,7 +391,9 @@ export default function HomePage() {
         </section>
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

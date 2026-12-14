@@ -137,8 +137,8 @@ export default function DomeGallery({
   enlargeTransitionMs = DEFAULTS.enlargeTransitionMs,
   segments = DEFAULTS.segments,
   dragDampening = 2,
-  openedImageWidth = '400px',
-  openedImageHeight = '400px',
+  openedImageWidth = 'min(86vw, 400px)',
+  openedImageHeight = 'min(86vw, 400px)',
   imageBorderRadius = '30px',
   openedImageBorderRadius = '30px',
   grayscale = false
@@ -224,7 +224,8 @@ export default function DomeGallery({
       let radius = basis * fit;
       const heightGuard = h * 1.35;
       radius = Math.min(radius, heightGuard);
-      radius = clamp(radius, minRadius, maxRadius);
+      const effectiveMinRadius = w < 640 ? Math.min(minRadius, Math.max(240, w * 0.75)) : minRadius;
+      radius = clamp(radius, effectiveMinRadius, maxRadius);
       lockedRadiusRef.current = Math.round(radius);
 
       const viewerPad = Math.max(8, Math.round(minDim * padFactor));

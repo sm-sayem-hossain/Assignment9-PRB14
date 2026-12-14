@@ -209,7 +209,7 @@ export default function VendorAddServicePage() {
         </div>
       )}
 
-      <div className="max-w-3xl rounded-xl bg-card p-8">
+      <div className="max-w-3xl rounded-xl bg-card p-5 sm:p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">

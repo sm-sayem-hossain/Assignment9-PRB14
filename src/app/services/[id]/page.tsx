@@ -221,7 +221,7 @@ export default function ServiceDetailsPage({
     <div className="flex min-h-screen flex-col bg-background">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 lg:px-10 lg:py-16">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-10 lg:py-16">
         <Link
           href="/services"
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
@@ -304,11 +304,11 @@ export default function ServiceDetailsPage({
               )}
 
               {/* Service Description */}
-              <div className="mt-10 rounded-xl bg-card p-8">
+              <div className="mt-8 rounded-xl bg-card p-5 sm:mt-10 sm:p-8">
                 <h2 className="font-serif text-2xl font-medium text-foreground">
                   About This Service
                 </h2>
-                <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-muted-foreground">
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {service.description}
                 </p>
               </div>
@@ -316,11 +316,11 @@ export default function ServiceDetailsPage({
 
             {/* Right Column: Info & Booking */}
             <div className="lg:col-span-5">
-              <div className="rounded-xl bg-card p-8 shadow-[0_14px_45px_-20px_rgba(45,36,38,0.12)]">
+              <div className="rounded-xl bg-card p-5 shadow-[0_14px_45px_-20px_rgba(45,36,38,0.12)] sm:p-8">
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">
                   {service.category}
                 </p>
-                <h1 className="mt-2 font-serif text-4xl font-medium leading-tight text-foreground">
+                <h1 className="mt-2 font-serif text-3xl font-medium leading-tight text-foreground sm:text-4xl">
                   {service.serviceName}
                 </h1>
 
