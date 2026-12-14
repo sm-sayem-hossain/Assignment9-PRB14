@@ -8,11 +8,8 @@ import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ServiceCard } from "@/components/shared/service-card";
-import {
-  EditorialReveal,
-  StaggerCard,
-  StaggerGrid,
-} from "@/components/motion/reveal";
+import AnimatedContent from "@/components/motion/animated-content";
+import { EditorialReveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -246,7 +243,15 @@ export default function HomePage() {
 
           {/* Floating feature bar */}
           <div className="relative z-10 mx-auto -mt-12 max-w-6xl px-6 pb-16 lg:-mt-16 lg:px-10">
-            <div className="grid grid-cols-2 gap-y-8 rounded-2xl border border-border bg-card px-4 py-8 shadow-[0_26px_60px_-32px_rgba(30,27,24,0.22)] sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-border">
+            <AnimatedContent
+              distance={45}
+              direction="vertical"
+              duration={0.75}
+              ease="power3.out"
+              stagger={0.08}
+              threshold={0.1}
+              className="grid grid-cols-2 gap-y-8 rounded-2xl border border-border bg-card px-4 py-8 shadow-[0_26px_60px_-32px_rgba(30,27,24,0.22)] sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-border"
+            >
               {HERO_FEATURES.map((feature) => (
                 <div
                   key={feature.title}
@@ -266,7 +271,7 @@ export default function HomePage() {
                   </p>
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
@@ -293,9 +298,17 @@ export default function HomePage() {
             </Link>
           </EditorialReveal>
 
-          <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatedContent
+            distance={70}
+            direction="vertical"
+            duration={0.8}
+            ease="power3.out"
+            stagger={0.08}
+            threshold={0.1}
+            className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {CATEGORY_DETAILS.map((cat) => (
-              <StaggerCard key={cat.title}>
+              <div key={cat.title}>
                 <Link
                   href={`/services?category=${encodeURIComponent(cat.title)}`}
                   className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
@@ -322,9 +335,9 @@ export default function HomePage() {
                     </span>
                   </div>
                 </Link>
-              </StaggerCard>
+              </div>
             ))}
-          </StaggerGrid>
+          </AnimatedContent>
         </section>
 
         {/* Dynamic Section 1: Featured Wedding Services */}
@@ -368,13 +381,21 @@ export default function HomePage() {
                 ))}
               </div>
             ) : (
-              <StaggerGrid className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              <AnimatedContent
+                distance={70}
+                direction="vertical"
+                duration={0.8}
+                ease="power3.out"
+                stagger={0.08}
+                threshold={0.1}
+                className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3"
+              >
                 {featuredServices.map((service) => (
-                  <StaggerCard key={service._id}>
+                  <div key={service._id}>
                     <ServiceCard service={service} />
-                  </StaggerCard>
+                  </div>
                 ))}
-              </StaggerGrid>
+              </AnimatedContent>
             )}
           </div>
         </section>
@@ -409,11 +430,18 @@ export default function HomePage() {
             </EditorialReveal>
 
             {/* Right: 2x2 Clean Tonal Pillars */}
-            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7 lg:pt-4">
+            <AnimatedContent
+              distance={65}
+              direction="vertical"
+              duration={0.8}
+              ease="power3.out"
+              stagger={0.08}
+              threshold={0.1}
+              className="grid gap-6 sm:grid-cols-2 lg:col-span-7 lg:pt-4"
+            >
               {WHY_CHOOSE_POINTS.map((item, idx) => (
-                <EditorialReveal
+                <div
                   key={item.title}
-                  delay={idx * 0.06}
                   className="flex flex-col justify-between rounded-2xl bg-[#F7F8F6] p-8 transition-colors duration-300 hover:bg-[#EFF2EC]"
                 >
                   <span className="font-serif text-4xl font-light italic text-[#5B6049]">
@@ -427,9 +455,9 @@ export default function HomePage() {
                       {item.description}
                     </p>
                   </div>
-                </EditorialReveal>
+                </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
@@ -456,9 +484,17 @@ export default function HomePage() {
               </p>
             </EditorialReveal>
 
-            <StaggerGrid className="mt-16 grid gap-10 md:grid-cols-3">
+            <AnimatedContent
+              distance={70}
+              direction="vertical"
+              duration={0.8}
+              ease="power3.out"
+              stagger={0.08}
+              threshold={0.1}
+              className="mt-16 grid gap-10 md:grid-cols-3"
+            >
               {HOW_IT_WORKS_STEPS.map((item) => (
-                <StaggerCard
+                <div
                   key={item.step}
                   className="border-t border-white/15 pt-8"
                 >
@@ -471,9 +507,9 @@ export default function HomePage() {
                   <p className="mt-3 text-sm leading-relaxed text-white/75">
                     {item.description}
                   </p>
-                </StaggerCard>
+                </div>
               ))}
-            </StaggerGrid>
+            </AnimatedContent>
 
             <EditorialReveal delay={0.15} className="mt-14 text-center">
               <Link
