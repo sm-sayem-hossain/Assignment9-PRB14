@@ -94,54 +94,67 @@ export function Navbar() {
             <div className="h-9 w-28 animate-pulse rounded-md bg-muted" />
           ) : user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-3 rounded-md py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-muted/70 focus:outline-none">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={user.image} alt={user.name} />
-                    <AvatarFallback className="bg-primary/15 text-xs font-medium text-primary">
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="hidden text-left lg:block">
-                    <p className="text-sm font-medium leading-none text-foreground">
-                      {user.name}
-                    </p>
-                    <p className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">
-                      {user.role}
-                    </p>
-                  </div>
-                  <ChevronDown className="h-4 w-4 text-muted-foreground" />
+              <DropdownMenuTrigger className="flex cursor-pointer items-center gap-3 rounded-full py-1.5 pl-1.5 pr-3 text-left transition-colors hover:bg-[#ECEFE9]/75 focus:outline-none">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage src={user.image} alt={user.name} />
+                  <AvatarFallback className="bg-[#1E352D]/10 text-xs font-semibold text-[#1E352D]">
+                    {initials}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="hidden text-left lg:block">
+                  <p className="text-sm font-medium leading-none text-foreground">
+                    {user.name}
+                  </p>
+                  <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#5B6049]">
+                    {user.role}
+                  </p>
+                </div>
+                <ChevronDown className="h-4 w-4 text-muted-foreground" />
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-52 bg-card p-1.5 shadow-lg"
+                sideOffset={10}
+                className="w-64 rounded-2xl border border-[#E2E6DE] bg-white p-2 shadow-[0_24px_60px_-20px_rgba(24,27,25,0.22)]"
               >
-                <div className="px-2.5 py-2">
-                  <p className="text-sm font-medium text-foreground">
-                    {user.name}
-                  </p>
-                  <p className="truncate text-xs text-muted-foreground">
-                    {user.email}
-                  </p>
+                <div className="flex items-center gap-3 rounded-xl bg-[#F5F6F3] px-3 py-3">
+                  <Avatar className="h-9 w-9 shrink-0">
+                    <AvatarImage src={user.image} alt={user.name} />
+                    <AvatarFallback className="bg-[#1E352D] text-xs font-medium text-white">
+                      {initials}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {user.email}
+                    </p>
+                  </div>
                 </div>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => router.push(dashboardHref)}
-                  className="cursor-pointer gap-2.5"
-                >
-                  <LayoutDashboard className="h-4 w-4 text-primary" />
-                  <span>Dashboard</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => router.push("/profile")}
-                  className="cursor-pointer gap-2.5"
-                >
-                  <Settings className="h-4 w-4 text-primary" />
-                  <span>Profile Settings</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
+
+                <div className="mt-2 space-y-1">
+                  <DropdownMenuItem
+                    onClick={() => router.push(dashboardHref)}
+                    className="cursor-pointer gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground focus:bg-[#F5F6F3]"
+                  >
+                    <LayoutDashboard className="h-4 w-4 text-[#5B6049]" />
+                    <span>Dashboard</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => router.push("/profile")}
+                    className="cursor-pointer gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground focus:bg-[#F5F6F3]"
+                  >
+                    <Settings className="h-4 w-4 text-[#5B6049]" />
+                    <span>Profile Settings</span>
+                  </DropdownMenuItem>
+                </div>
+
+                <DropdownMenuSeparator className="my-2 bg-[#E8EAE6]" />
+
                 <DropdownMenuItem
                   onClick={handleLogout}
-                  className="cursor-pointer gap-2.5 text-destructive focus:text-destructive"
+                  className="cursor-pointer gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#B44848] focus:bg-[#B44848]/10 focus:text-[#B44848]"
                 >
                   <LogOut className="h-4 w-4" />
                   <span>Logout</span>
