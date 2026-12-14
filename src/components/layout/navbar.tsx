@@ -1,0 +1,267 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, LayoutDashboard, Settings, LogOut, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { useAuth, getDashboardPathForRole } from "@/components/providers/auth-provider";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading, logout } = useAuth();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const dashboardHref = user ? getDashboardPathForRole(user.role) : "/dashboard";
+
+  const handleLogout = async () => {
+    await logout();
+    setMobileOpen(false);
+    router.push("/");
+  };
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/services", label: "Browse Services" },
+  ];
+
+  const initials =
+    user?.name
+      ?.split(" ")
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "WP";
+
+  return (
+    <header className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
+        {/* Brand */}
+        <Link
+          href="/"
+          className="group flex items-baseline gap-1 font-serif text-3xl tracking-tight text-foreground"
+        >
+          <span>Wed</span>
+          <span className="italic font-normal text-primary transition-colors group-hover:text-foreground">
+            Plan
+          </span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-9 md:flex">
+          {navLinks.map((link) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "text-sm tracking-wide transition-colors",
+                  active
+                    ? "text-primary font-medium"
+                    : "text-foreground/75 hover:text-foreground"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Desktop Auth Actions */}
+        <div className="hidden items-center gap-4 md:flex">
+          {loading ? (
+            <div className="h-9 w-28 animate-pulse rounded-md bg-muted" />
+          ) : user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="flex items-center gap-3 rounded-md py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-muted/70 focus:outline-none"
+                >
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.image} alt={user.name} />
+                    <AvatarFallback className="bg-primary/15 text-xs font-medium text-primary">
+                      {initials}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="hidden text-left lg:block">
+                    <p className="text-sm font-medium leading-none text-foreground">
+                      {user.name}
+                    </p>
+                    <p className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">
+                      {user.role}
+                    </p>
+                  </div>
+                  <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                className="w-52 bg-card p-1.5 shadow-lg"
+              >
+                <div className="px-2.5 py-2">
+                  <p className="text-sm font-medium text-foreground">
+                    {user.name}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {user.email}
+                  </p>
+                </div>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href={dashboardHref} className="cursor-pointer gap-2.5">
+                    <LayoutDashboard className="h-4 w-4 text-primary" />
+                    <span>Dashboard</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/profile" className="cursor-pointer gap-2.5">
+                    <Settings className="h-4 w-4 text-primary" />
+                    <span>Profile Settings</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={handleLogout}
+                  className="cursor-pointer gap-2.5 text-destructive focus:text-destructive"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Logout</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <>
+              <Link
+                href="/sign-in"
+                className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+              >
+                Sign In
+              </Link>
+              <Button
+                asChild
+                className="h-10 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+              >
+                <Link href="/sign-up">Sign Up</Link>
+              </Button>
+            </>
+          )}
+        </div>
+
+        {/* Mobile Menu */}
+        <div className="md:hidden">
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Open menu">
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-72 bg-background p-6">
+              <SheetHeader className="text-left">
+                <SheetTitle className="font-serif text-2xl">
+                  Wed<span className="italic font-normal text-primary">Plan</span>
+                </SheetTitle>
+              </SheetHeader>
+              <div className="mt-8 flex flex-col gap-5">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="text-base font-medium text-foreground/85 hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <div className="my-2 h-px bg-border" />
+                {user ? (
+                  <>
+                    <div className="flex items-center gap-3">
+                      <Avatar className="h-9 w-9">
+                        <AvatarImage src={user.image} alt={user.name} />
+                        <AvatarFallback className="bg-primary/15 text-xs text-primary">
+                          {initials}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium">
+                          {user.name}
+                        </p>
+                        <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                          {user.role}
+                        </p>
+                      </div>
+                    </div>
+                    <Link
+                      href={dashboardHref}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-2.5 text-sm font-medium text-foreground/85 hover:text-primary"
+                    >
+                      <LayoutDashboard className="h-4 w-4 text-primary" />
+                      Dashboard
+                    </Link>
+                    <Link
+                      href="/profile"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-2.5 text-sm font-medium text-foreground/85 hover:text-primary"
+                    >
+                      <Settings className="h-4 w-4 text-primary" />
+                      Profile Settings
+                    </Link>
+                    <Button
+                      variant="ghost"
+                      onClick={handleLogout}
+                      className="justify-start px-0 text-destructive hover:bg-transparent hover:text-destructive"
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Logout
+                    </Button>
+                  </>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <Link href="/sign-in">Sign In</Link>
+                    </Button>
+                    <Button
+                      asChild
+                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <Link href="/sign-up">Sign Up</Link>
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
