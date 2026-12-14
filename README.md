@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WedPlan — Wedding Planning Platform (Client)
 
-## Getting Started
+WedPlan is a role-based wedding planning platform where couples discover curated wedding services and submit booking inquiries, vendors showcase their portfolios and upgrade via Stripe Checkout, and administrators moderate listings, members, and platform transactions.
 
-First, run the development server:
+## Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Public Discovery & Editorial Browsing**: Explore featured wedding offerings, filter by category or city, search by keyword, and sort by price (ascending & descending).
+- **Authentication & Role Protection**: Powered by Better Auth (credentials + Google OAuth) with server-verified JWT tokens and dedicated workspaces for Customers, Vendors, and Admins.
+- **Booking Inquiry Workflow**: Authenticated customers can request event dates on approved services, track status updates, and cancel pending requests.
+- **Vendor Studio Management**: Vendors publish services with multi-image ImgBB uploads, manage service availability, respond to booking requests, and upgrade from Free (up to 3 active services) to Premium via Stripe Checkout.
+- **Admin Moderation**: Manage registered users (search, filter, block/unblock), approve or reject pending services, and inspect verified Stripe transaction records.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technology Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: Next.js 16 (App Router, TypeScript)
+- **Styling & UI**: Tailwind CSS v4, ShadCN UI, Framer Motion, Lucide Icons, Sonner
+- **Authentication**: Better Auth (`better-auth/react`)
+- **Media Hosting**: ImgBB API
+- **Payments**: Stripe Checkout (Test Mode)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Installation & Local Setup
 
-## Learn More
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sm-sayem-hossain/Assignment9-PRB14.git
+   cd Assignment9-PRB14
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Configure environment variables by creating `.env.local` from `.env.example`:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:5000
+   NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Links
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Client Repository**: [Assignment9-PRB14](https://github.com/sm-sayem-hossain/Assignment9-PRB14)
+- **Server Repository**: [Assignment9-PRB14-server](https://github.com/sm-sayem-hossain/Assignment9-PRB14-server)
+- **Live Website**: _Add deployed URL after deployment_
