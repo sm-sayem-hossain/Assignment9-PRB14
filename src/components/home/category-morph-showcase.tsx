@@ -8,12 +8,12 @@ import { CATEGORY_DETAILS } from "@/data/wedding-data";
 import { cn } from "@/lib/utils";
 
 const CARD_GRADIENTS = [
-  "linear-gradient(135deg, rgba(245,232,220,0.92) 0%, rgba(226,198,176,0.75) 50%, rgba(212,183,164,0.9) 100%)",
-  "linear-gradient(135deg, rgba(232,240,230,0.92) 0%, rgba(206,222,202,0.78) 50%, rgba(190,210,186,0.9) 100%)",
-  "linear-gradient(135deg, rgba(246,232,232,0.92) 0%, rgba(232,205,204,0.78) 50%, rgba(218,192,190,0.9) 100%)",
-  "linear-gradient(135deg, rgba(244,238,224,0.92) 0%, rgba(226,216,192,0.78) 50%, rgba(214,202,174,0.9) 100%)",
-  "linear-gradient(135deg, rgba(245,230,235,0.92) 0%, rgba(228,200,208,0.78) 50%, rgba(215,186,196,0.9) 100%)",
-  "linear-gradient(135deg, rgba(242,237,225,0.92) 0%, rgba(223,213,190,0.78) 50%, rgba(210,198,172,0.9) 100%)",
+  "linear-gradient(125deg, rgba(247,225,205,0.95) 0%, rgba(226,184,158,0.88) 35%, rgba(240,214,194,0.9) 68%, rgba(206,168,146,0.92) 100%)",
+  "linear-gradient(125deg, rgba(222,238,219,0.95) 0%, rgba(176,208,178,0.88) 35%, rgba(232,242,226,0.9) 68%, rgba(154,190,162,0.92) 100%)",
+  "linear-gradient(125deg, rgba(248,224,226,0.95) 0%, rgba(228,182,188,0.88) 35%, rgba(245,216,214,0.9) 68%, rgba(208,166,174,0.92) 100%)",
+  "linear-gradient(125deg, rgba(246,236,210,0.95) 0%, rgba(224,202,158,0.88) 35%, rgba(242,228,196,0.9) 68%, rgba(202,182,140,0.92) 100%)",
+  "linear-gradient(125deg, rgba(246,222,234,0.95) 0%, rgba(224,180,202,0.88) 35%, rgba(242,212,226,0.9) 68%, rgba(202,162,186,0.92) 100%)",
+  "linear-gradient(125deg, rgba(242,234,214,0.95) 0%, rgba(214,198,164,0.88) 35%, rgba(236,226,204,0.9) 68%, rgba(192,176,144,0.92) 100%)",
 ];
 
 export function CategoryMorphShowcase() {
@@ -60,11 +60,13 @@ export function CategoryMorphShowcase() {
               {/* Expanded Bottom Shifting Gradient Wash */}
               <div
                 className={cn(
-                  "pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[length:200%_200%] transition-opacity duration-700 animate-[gradientShift_8s_ease_infinite]",
+                  "pointer-events-none absolute inset-x-0 bottom-0 h-[65%] transition-opacity duration-700",
                   isExpanded ? "opacity-100" : "opacity-0"
                 )}
                 style={{
                   backgroundImage: gradient,
+                  backgroundSize: "260% 260%",
+                  animation: "gradientShift 5.5s ease-in-out infinite",
                   maskImage:
                     "linear-gradient(to bottom, transparent 0%, black 42%)",
                   WebkitMaskImage:
@@ -106,7 +108,7 @@ export function CategoryMorphShowcase() {
                   <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#646A66]">
                     {cat.subtitle}
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#1E352D]">
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#1E352D] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-all duration-300 group-hover:bg-[#5B6049] group-hover:shadow-md">
                     <span>Explore Category</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
