@@ -187,7 +187,7 @@ export function HeroCurvedGallery() {
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto h-[350px] w-full overflow-hidden sm:h-[440px] lg:h-[540px]"
+      className="relative mx-auto h-[280px] w-full overflow-hidden sm:h-[360px] lg:h-[420px]"
       style={{
         perspective: "320px",
         perspectiveOrigin: "50% 50%",

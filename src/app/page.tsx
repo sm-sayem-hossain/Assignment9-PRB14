@@ -82,7 +82,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero — Centered Editorial + 3D Curved Perspective Gallery */}
-        <section className="relative overflow-hidden bg-background pb-14 pt-4 lg:pb-20 lg:pt-6">
+        <section className="relative overflow-hidden bg-background pb-10 pt-2 lg:pb-14 lg:pt-4">
           {/* Soft ambient background */}
           <div
             className="pointer-events-none absolute inset-0"
@@ -114,7 +114,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 -mt-6 sm:-mt-10"
+            className="relative z-10 -mt-8 sm:-mt-12"
           >
             <HeroCurvedGallery />
           </motion.div>
@@ -124,7 +124,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mx-auto -mt-14 max-w-2xl px-6 text-center sm:-mt-20"
+            className="relative z-10 mx-auto -mt-16 max-w-2xl px-6 text-center sm:-mt-24"
           >
             <p className="mx-auto max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
               Discover vetted photographers, venues, decorators and more.
@@ -132,7 +132,7 @@ export default function HomePage() {
               one calm place.
             </p>
 
-            <div className="mx-auto mt-6 inline-flex items-center gap-4 rounded-2xl bg-[#181B19] p-2 pl-6 shadow-[0_22px_50px_-20px_rgba(24,27,25,0.45)]">
+            <div className="mx-auto mt-4 inline-flex items-center gap-4 rounded-2xl bg-[#181B19] p-1.5 pl-6 shadow-[0_22px_50px_-20px_rgba(24,27,25,0.45)]">
               <Link
                 href="/services"
                 className="text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:text-[#D7E2C8]"
@@ -141,14 +141,17 @@ export default function HomePage() {
               </Link>
               <Link
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#181B19] transition-colors hover:bg-[#ECEFE9]"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#181B19]"
               >
-                <span>How it works</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span className="absolute inset-0 -translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+                <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+                  How it works
+                </span>
+                <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
               </Link>
             </div>
 
-            <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-6 pt-2">
+            <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-6 pt-1">
               {[
                 {
                   value: platformStats ? String(platformStats.vendors) : "0",
