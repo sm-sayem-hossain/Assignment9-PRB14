@@ -63,69 +63,92 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero Banner Section */}
-        <section className="relative overflow-hidden bg-[#FAF7F2]">
-          {/* Edge-to-edge full-bleed background photograph */}
-          <div className="pointer-events-none absolute inset-0">
-            <Image
-              src="/images/hero-wedding.jpg"
-              alt="Bride and groom standing beneath a floral wedding arch"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[72%_center] lg:object-right"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(90deg, #FAF7F2 0%, rgba(250,247,242,0.94) 30%, rgba(250,247,242,0.68) 48%, rgba(250,247,242,0.12) 68%, rgba(250,247,242,0) 85%)",
-              }}
-            />
-          </div>
-
-          <div className="relative mx-auto flex min-h-[580px] max-w-7xl items-center px-6 py-20 lg:min-h-[660px] lg:px-10">
-
-            {/* Hero Copy */}
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 max-w-xl"
-            >
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
-                Curated Wedding Collective
-              </p>
-              <h1 className="mt-4 font-serif text-5xl font-medium leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-[4.15rem]">
-                Every love story deserves a{" "}
-                <span className="italic font-normal text-primary">timeless</span>{" "}
-                celebration
-              </h1>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-                From heritage garden venues to bespoke floral design and
-                editorial film photography, connect directly with artisans who
-                bring your vision to life.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/services"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "inline-flex h-12 items-center gap-2 rounded-md bg-primary px-7 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
-                  )}
-                >
-                  <span>Explore Wedding Services</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/sign-up"
-                  className="inline-flex h-12 items-center px-4 text-sm font-medium text-foreground/85 transition-colors hover:text-primary"
-                >
-                  Join as a Vendor
-                </Link>
+        {/* Hero Banner Section — Centered Arched Editorial Frame */}
+        <section className="relative overflow-hidden bg-background px-4 pb-16 pt-8 sm:px-6 lg:px-10 lg:pb-24 lg:pt-10">
+          <div className="relative mx-auto max-w-5xl">
+            {/* Arched Invitation Frame */}
+            <div className="relative overflow-hidden rounded-t-[140px] rounded-b-[48px] bg-[#F4F0E8] px-6 pb-48 pt-16 text-center shadow-[0_24px_70px_-30px_rgba(45,36,38,0.14)] sm:rounded-t-[200px] sm:px-12 sm:pb-56 sm:pt-20">
+              {/* Scenic Garden Background fading softly into the lower half */}
+              <div className="pointer-events-none absolute inset-0">
+                <Image
+                  src="/images/hero-wedding.jpg"
+                  alt="Romantic wedding ceremony in a sunlit garden"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-cover object-bottom opacity-80"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #F4F0E8 0%, rgba(244,240,232,0.96) 36%, rgba(244,240,232,0.68) 62%, rgba(244,240,232,0.18) 100%)",
+                  }}
+                />
               </div>
-            </motion.div>
+
+              {/* Centered Editorial Copy */}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 mx-auto max-w-2xl"
+              >
+                <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
+                  Curated Wedding Collective
+                </p>
+                <h1 className="mt-4 font-serif text-5xl font-normal leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-[4.25rem]">
+                  Every love story deserves a{" "}
+                  <span className="italic text-primary">timeless</span>{" "}
+                  celebration
+                </h1>
+                <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  Discover heritage venues, editorial photographers, bespoke
+                  florists, and culinary artisans for your wedding day.
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                  <Link
+                    href="/services"
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "inline-flex h-11 items-center gap-2 rounded-full bg-[#5B6049] px-7 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] shadow-none hover:bg-[#4B503B]"
+                    )}
+                  >
+                    <span>Explore Wedding Services</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href="/sign-up"
+                    className="inline-flex h-11 items-center px-4 text-xs font-medium uppercase tracking-[0.16em] text-foreground/80 transition-colors hover:text-primary"
+                  >
+                    Join as a Vendor
+                  </Link>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Bottom-Left Blush Orchid Cluster */}
+            <div className="pointer-events-none absolute -bottom-8 -left-6 z-20 w-44 sm:-bottom-10 sm:-left-10 sm:w-64 lg:w-72">
+              <Image
+                src="/images/orchid-corner.jpg"
+                alt=""
+                width={400}
+                height={400}
+                className="h-auto w-full select-none mix-blend-multiply"
+              />
+            </div>
+
+            {/* Bottom-Right Mirrored Blush Orchid Cluster */}
+            <div className="pointer-events-none absolute -bottom-8 -right-6 z-20 w-44 sm:-bottom-10 sm:-right-10 sm:w-64 lg:w-72">
+              <Image
+                src="/images/orchid-corner.jpg"
+                alt=""
+                width={400}
+                height={400}
+                className="h-auto w-full -scale-x-100 select-none mix-blend-multiply"
+              />
+            </div>
           </div>
         </section>
 
