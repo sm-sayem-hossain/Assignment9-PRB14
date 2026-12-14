@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import {
-  getDashboardPathForRole,
+  getPostAuthRedirectPath,
   useAuth,
 } from "@/components/providers/auth-provider";
 import { Button } from "@/components/ui/button";
@@ -94,7 +94,7 @@ function SignUpContent() {
       });
       toast.success("Welcome to WedPlan. Your account is ready.");
       router.push(
-        redirectTarget || getDashboardPathForRole(signedUpUser.role)
+        redirectTarget || getPostAuthRedirectPath(signedUpUser.role)
       );
     } catch (err) {
       toast.error(

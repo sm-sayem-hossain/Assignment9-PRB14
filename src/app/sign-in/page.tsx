@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import {
-  getDashboardPathForRole,
+  getPostAuthRedirectPath,
   useAuth,
 } from "@/components/providers/auth-provider";
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,7 @@ function SignInContent() {
       const signedInUser = await loginWithCredentials(email.trim(), password);
       toast.success(`Welcome back, ${signedInUser.name}.`);
       router.push(
-        redirectTarget || getDashboardPathForRole(signedInUser.role)
+        redirectTarget || getPostAuthRedirectPath(signedInUser.role)
       );
     } catch (err) {
       toast.error(

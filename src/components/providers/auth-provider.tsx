@@ -61,6 +61,12 @@ export function getDashboardPathForRole(role: UserRole): string {
   return "/dashboard/customer";
 }
 
+export function getPostAuthRedirectPath(role: UserRole): string {
+  if (role === "admin") return "/dashboard/admin";
+  if (role === "vendor") return "/dashboard/vendor";
+  return "/services";
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
