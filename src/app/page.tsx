@@ -316,7 +316,6 @@ export default function HomePage() {
             maxVerticalRotationDeg={0}
             segments={34}
             dragDampening={2}
-            grayscale
           />
         </section>
 
