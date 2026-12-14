@@ -311,8 +311,8 @@ export default function HomePage() {
         {/* Gallery Section */}
         <section className="relative h-screen w-full overflow-hidden">
           <DomeGallery
-            fit={0.8}
-            minRadius={600}
+            fit={0.55}
+            minRadius={420}
             maxVerticalRotationDeg={0}
             segments={34}
             dragDampening={2}
