@@ -794,15 +794,7 @@ export default function DomeGallery({
             backgroundColor: `var(--overlay-blur-color, ${overlayBlurColor})`
           }}
         >
-          <div
-            className="stage"
-            style={{
-              maskImage:
-                'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)',
-              WebkitMaskImage:
-                'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)'
-            }}
-          >
+          <div className="stage">
             <div ref={sphereRef} className="sphere">
               {items.map((it, i) => (
                 <div
