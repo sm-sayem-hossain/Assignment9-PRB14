@@ -316,6 +316,7 @@ export default function HomePage() {
             maxVerticalRotationDeg={0}
             segments={34}
             dragDampening={2}
+            overlayBlurColor="#ECEFE9"
           />
         </section>
 
