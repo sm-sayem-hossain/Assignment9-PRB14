@@ -34,6 +34,7 @@ export default function HomePage() {
     services: number;
     bookings: number;
   } | null>(null);
+  const [loadingStats, setLoadingStats] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -65,7 +66,10 @@ export default function HomePage() {
       } catch {
         if (active) setFeaturedServices(SEED_SERVICES.slice(0, 6));
       } finally {
-        if (active) setLoadingServices(false);
+        if (active) {
+          setLoadingServices(false);
+          setLoadingStats(false);
+        }
       }
     }
     loadFeatured();
@@ -142,22 +146,35 @@ export default function HomePage() {
               <div className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-foreground/10 pt-8">
                 {[
                   {
-                    value: platformStats ? String(platformStats.vendors) : "—",
+                    value: platformStats ? String(platformStats.vendors) : "0",
                     label: "Vendors",
                   },
                   {
-                    value: platformStats ? String(platformStats.services) : "—",
+                    value: platformStats ? String(platformStats.services) : "0",
                     label: "Services",
                   },
                   {
-                    value: platformStats ? String(platformStats.bookings) : "—",
+                    value: platformStats ? String(platformStats.bookings) : "0",
                     label: "Bookings",
                   },
-                ].map((stat) => (
+                ].map((stat, idx) => (
                   <div key={stat.label}>
-                    <p className="font-serif text-3xl font-medium text-foreground">
-                      {stat.value}
-                    </p>
+                    {loadingStats ? (
+                      <Skeleton className="h-9 w-12 rounded-md bg-[#E4E7DF]" />
+                    ) : (
+                      <motion.p
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: idx * 0.08,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="font-serif text-3xl font-medium text-foreground"
+                      >
+                        {stat.value}
+                      </motion.p>
+                    )}
                     <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                       {stat.label}
                     </p>
