@@ -37,8 +37,8 @@ export function CategoryMorphShowcase() {
                 className={cn(
                   "object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isExpanded
-                    ? "scale-100 brightness-100"
-                    : "scale-105 brightness-75 saturate-75"
+                    ? "scale-100 blur-0 brightness-100"
+                    : "scale-110 blur-[3px] brightness-[0.52] saturate-75"
                 )}
               />
 
@@ -47,13 +47,13 @@ export function CategoryMorphShowcase() {
                   "absolute inset-0 transition-opacity duration-700",
                   isExpanded
                     ? "bg-gradient-to-t from-[#181B19]/88 via-[#181B19]/28 to-transparent opacity-100"
-                    : "bg-gradient-to-t from-[#181B19]/85 via-[#181B19]/45 to-[#181B19]/15 opacity-95"
+                    : "bg-gradient-to-t from-[#181B19]/95 via-[#181B19]/60 to-[#181B19]/35 opacity-100"
                 )}
               />
 
               {/* Top Index */}
               <div className="absolute left-6 top-6 z-10">
-                <span className="font-serif text-lg italic text-white/80">
+                <span className="font-serif text-lg font-semibold italic text-white/90">
                   0{idx + 1}
                 </span>
               </div>
@@ -63,7 +63,7 @@ export function CategoryMorphShowcase() {
                 <div className="min-w-0">
                   <h3
                     className={cn(
-                      "font-serif font-normal leading-tight text-white transition-all duration-500",
+                      "font-serif font-semibold leading-tight text-white drop-shadow-sm transition-all duration-500",
                       isExpanded ? "text-3xl" : "text-xl"
                     )}
                   >
