@@ -92,9 +92,9 @@ export default function HomePage() {
                 {/* Left Stacked Editorial Caps */}
                 <div className="pointer-events-none absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-start gap-1 lg:flex xl:left-8">
                   {["Beautiful", "People", "Beautiful", "Places", "Brighter", "Together"].map(
-                    (word) => (
+                    (word, idx) => (
                       <span
-                        key={word}
+                        key={`${word}-${idx}`}
                         className="text-[11px] font-medium uppercase tracking-[0.28em] text-foreground/55"
                       >
                         {word}
