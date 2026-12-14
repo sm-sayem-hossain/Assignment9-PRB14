@@ -308,8 +308,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Gallery Section */}
-        <section className="relative h-[110vh] min-h-[780px] w-full overflow-hidden">
+        {/* Gallery Section — Sticky Curtain Base */}
+        <section className="sticky top-0 z-0 h-[110vh] min-h-[780px] w-full overflow-hidden">
           <DomeGallery
             fit={0.72}
             minRadius={540}
@@ -323,7 +323,7 @@ export default function HomePage() {
         {/* Additional Section: How WedPlan Works (Deep Botanical Emerald Contrast) */}
         <section
           id="how-it-works"
-          className="bg-[#1E352D] py-24 text-white lg:py-28"
+          className="relative z-10 bg-[#1E352D] py-24 text-white lg:py-28"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <EditorialReveal className="mx-auto max-w-2xl text-center">
