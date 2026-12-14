@@ -131,22 +131,22 @@ export default function HomePage() {
             {/* Bottom-Left Blush Orchid Cluster */}
             <div className="pointer-events-none absolute -bottom-8 -left-6 z-20 w-44 sm:-bottom-10 sm:-left-10 sm:w-64 lg:w-72">
               <Image
-                src="/images/orchid-corner.jpg"
+                src="/images/orchid-corner.png"
                 alt=""
                 width={400}
                 height={400}
-                className="h-auto w-full select-none mix-blend-multiply"
+                className="h-auto w-full select-none"
               />
             </div>
 
             {/* Bottom-Right Mirrored Blush Orchid Cluster */}
             <div className="pointer-events-none absolute -bottom-8 -right-6 z-20 w-44 sm:-bottom-10 sm:-right-10 sm:w-64 lg:w-72">
               <Image
-                src="/images/orchid-corner.jpg"
+                src="/images/orchid-corner.png"
                 alt=""
                 width={400}
                 height={400}
-                className="h-auto w-full -scale-x-100 select-none mix-blend-multiply"
+                className="h-auto w-full -scale-x-100 select-none"
               />
             </div>
           </div>
