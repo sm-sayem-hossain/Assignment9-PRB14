@@ -85,7 +85,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero — Centered Editorial + 3D Curved Perspective Gallery */}
-        <section className="relative overflow-hidden bg-background pb-16 pt-10 lg:pb-24 lg:pt-14">
+        <section className="relative overflow-hidden bg-background pb-14 pt-4 lg:pb-20 lg:pt-6">
           {/* Soft ambient background */}
           <div
             className="pointer-events-none absolute inset-0"
@@ -117,7 +117,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mt-8 sm:mt-10"
+            className="relative z-10 -mt-2 sm:-mt-4"
           >
             <HeroCurvedGallery />
           </motion.div>
@@ -127,7 +127,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mx-auto mt-8 max-w-2xl px-6 text-center sm:mt-10"
+            className="relative z-10 mx-auto -mt-8 max-w-2xl px-6 text-center sm:-mt-12"
           >
             <p className="mx-auto max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
               Discover vetted photographers, venues, decorators and more.
