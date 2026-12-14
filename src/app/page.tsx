@@ -67,9 +67,23 @@ export default function HomePage() {
         {/* Hero Banner Section — Invitation-Style Arched Card */}
         <section className="relative overflow-hidden bg-background px-4 pb-10 pt-8 sm:px-6 lg:px-10 lg:pb-14 lg:pt-10">
           <div className="relative mx-auto max-w-5xl">
-            {/* Arched Card + Orchid Corners */}
+            {/* Scalloped Invitation Frame + Orchid Corners */}
+            <svg width="0" height="0" className="absolute" aria-hidden="true">
+              <defs>
+                <clipPath
+                  id="wedplan-scalloped-frame"
+                  clipPathUnits="objectBoundingBox"
+                >
+                  <path d="M 0.04,0.08 C 0.04,0.035 0.09,0.03 0.19,0.03 C 0.30,0.03 0.38,0.005 0.5,0.002 C 0.62,0.005 0.70,0.03 0.81,0.03 C 0.91,0.03 0.96,0.035 0.96,0.08 L 0.992,0.14 C 0.998,0.16 0.999,0.20 0.999,0.28 L 0.999,0.88 C 0.999,0.94 0.97,0.97 0.90,0.975 C 0.75,0.985 0.62,0.955 0.5,0.955 C 0.38,0.955 0.25,0.985 0.10,0.975 C 0.03,0.97 0.001,0.94 0.001,0.88 L 0.001,0.28 C 0.001,0.20 0.002,0.16 0.008,0.14 Z" />
+                </clipPath>
+              </defs>
+            </svg>
+
             <div className="relative">
-              <div className="relative overflow-hidden rounded-t-[150px] rounded-b-[44px] bg-[#F4F0E8] px-6 pb-16 pt-16 text-center shadow-[0_24px_70px_-30px_rgba(45,36,38,0.14)] sm:rounded-t-[220px] sm:px-12 sm:pb-20 sm:pt-20">
+              <div
+                className="relative overflow-hidden bg-[#F4F0E8] px-6 pb-32 pt-14 text-center sm:px-12 sm:pb-40 sm:pt-16"
+                style={{ clipPath: "url(#wedplan-scalloped-frame)" }}
+              >
                 {/* Scenic Garden Background */}
                 <div className="pointer-events-none absolute inset-0">
                   <Image
@@ -78,13 +92,13 @@ export default function HomePage() {
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 1024px"
-                    className="object-cover object-bottom opacity-80"
+                    className="object-cover object-[center_80%]"
                   />
                   <div
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, #F4F0E8 0%, rgba(244,240,232,0.96) 34%, rgba(244,240,232,0.66) 60%, rgba(244,240,232,0.18) 100%)",
+                        "linear-gradient(180deg, #F4F0E8 0%, #F4F0E8 38%, rgba(244,240,232,0.78) 54%, rgba(244,240,232,0.18) 76%, rgba(244,240,232,0.02) 100%)",
                     }}
                   />
                 </div>
@@ -151,7 +165,7 @@ export default function HomePage() {
               </div>
 
               {/* Bottom-Left Blush Orchid Cluster */}
-              <div className="pointer-events-none absolute -bottom-8 -left-6 z-20 w-44 sm:-bottom-10 sm:-left-10 sm:w-64 lg:w-72">
+              <div className="pointer-events-none absolute -bottom-10 -left-6 z-20 w-52 sm:-bottom-12 sm:-left-12 sm:w-72 lg:w-80">
                 <Image
                   src="/images/orchid-corner.png"
                   alt=""
@@ -162,7 +176,7 @@ export default function HomePage() {
               </div>
 
               {/* Bottom-Right Mirrored Blush Orchid Cluster */}
-              <div className="pointer-events-none absolute -bottom-8 -right-6 z-20 w-44 sm:-bottom-10 sm:-right-10 sm:w-64 lg:w-72">
+              <div className="pointer-events-none absolute -bottom-10 -right-6 z-20 w-52 sm:-bottom-12 sm:-right-12 sm:w-72 lg:w-80">
                 <Image
                   src="/images/orchid-corner.png"
                   alt=""
