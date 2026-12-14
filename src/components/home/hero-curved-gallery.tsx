@@ -161,9 +161,9 @@ export function HeroCurvedGallery() {
           const theta = -rel * stepDeg;
           const absTheta = Math.abs(theta);
 
-          // Reduce vertical height in the center while keeping width the same
-          const edgeRatio = Math.min(absTheta / 75, 1);
-          const heightFactor = 0.54 + Math.pow(edgeRatio, 1.45) * 0.5;
+          // Short center cards, much taller vertical side cards
+          const edgeRatio = Math.min(absTheta / 78, 1);
+          const heightFactor = 0.48 + Math.pow(edgeRatio, 1.35) * 1.12;
           const cardHeight = Math.round(cardWidth * 2.1 * heightFactor);
 
           // Hide cards wrapping around the back edge (> 86deg)
@@ -196,7 +196,7 @@ export function HeroCurvedGallery() {
       onMouseLeave={() => {
         pausedRef.current = false;
       }}
-      className="relative mx-auto h-[300px] w-full overflow-hidden sm:h-[380px] lg:h-[460px]"
+      className="relative mx-auto h-[350px] w-full overflow-hidden sm:h-[440px] lg:h-[540px]"
       style={{
         perspective: "320px",
         perspectiveOrigin: "50% 50%",
