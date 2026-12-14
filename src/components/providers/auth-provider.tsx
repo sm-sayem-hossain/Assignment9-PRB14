@@ -27,7 +27,7 @@ interface AuthContextValue {
   refreshUser: () => Promise<void>;
   loginWithCredentials: (email: string, password: string) => Promise<UserProfile>;
   registerWithCredentials: (payload: SignUpPayload) => Promise<UserProfile>;
-  loginWithGoogle: (role?: "customer" | "vendor") => Promise<void>;
+  loginWithGoogle: (role?: "customer" | "vendor", businessName?: string) => Promise<void>;
   updateLocalUser: (patch: Partial<UserProfile>) => void;
   logout: () => Promise<void>;
 }
@@ -84,14 +84,48 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           if (meRes.token) {
             setStoredToken(meRes.token);
           }
-          if (meRes.user.isBlocked) {
+          let resolvedUser = meRes.user;
+          if (typeof window !== "undefined") {
+            const pendingRole = localStorage.getItem("wedplan_pending_oauth_role");
+            const pendingBusiness = localStorage.getItem(
+              "wedplan_pending_oauth_business"
+            );
+            if (
+              pendingRole === "vendor" &&
+              resolvedUser.role === "customer"
+            ) {
+              try {
+                const roleRes = await apiRequest<{
+                  user: UserProfile;
+                  token?: string;
+                }>("/api/users/onboarding-role", {
+                  method: "PATCH",
+                  body: JSON.stringify({
+                    role: "vendor",
+                    businessName: pendingBusiness || undefined,
+                  }),
+                });
+                if (roleRes?.user) {
+                  resolvedUser = roleRes.user;
+                }
+                if (roleRes?.token) {
+                  setStoredToken(roleRes.token);
+                }
+              } catch {
+                // Keep existing user if onboarding role update fails
+              }
+            }
+            localStorage.removeItem("wedplan_pending_oauth_role");
+            localStorage.removeItem("wedplan_pending_oauth_business");
+          }
+          if (resolvedUser.isBlocked) {
             await authClient.signOut();
             setStoredToken(null);
             setUser(null);
             toast.error("Your account has been suspended by an administrator.");
             return;
           }
-          setUser(meRes.user);
+          setUser(resolvedUser);
           setLocalFallbackUser(null);
           return;
         } catch {
@@ -270,10 +304,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const loginWithGoogle = async (role?: "customer" | "vendor") => {
+  const loginWithGoogle = async (
+    role?: "customer" | "vendor",
+    businessName?: string
+  ) => {
     try {
-      if (role && typeof window !== "undefined") {
-        localStorage.setItem("wedplan_pending_oauth_role", role);
+      if (typeof window !== "undefined") {
+        if (role) {
+          localStorage.setItem("wedplan_pending_oauth_role", role);
+        } else {
+          localStorage.removeItem("wedplan_pending_oauth_role");
+        }
+        if (businessName?.trim()) {
+          localStorage.setItem(
+            "wedplan_pending_oauth_business",
+            businessName.trim()
+          );
+        } else {
+          localStorage.removeItem("wedplan_pending_oauth_business");
+        }
       }
       await authClient.signIn.social({
         provider: "google",

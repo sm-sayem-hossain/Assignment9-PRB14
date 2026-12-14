@@ -322,7 +322,7 @@ function SignUpContent() {
             <Button
               type="button"
               variant="outline"
-              onClick={() => loginWithGoogle(role)}
+              onClick={() => loginWithGoogle(role, businessName)}
               className="h-11 w-full bg-background text-sm font-medium hover:bg-muted"
             >
               Continue with Google
