@@ -116,7 +116,6 @@ const BASE_ITEMS: GalleryItem[] = [
 export function HeroCurvedGallery() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const pausedRef = useRef(false);
 
   useEffect(() => {
     let rafId = 0;
@@ -142,9 +141,7 @@ export function HeroCurvedGallery() {
         const cardArcDeg = ((cardWidth / radius) * 180) / Math.PI;
         const stepDeg = cardArcDeg + gapAngleDeg;
 
-        if (!pausedRef.current) {
-          scrollIndex = (scrollIndex + dt * 0.45) % total;
-        }
+        scrollIndex = (scrollIndex + dt * 0.45) % total;
 
         const halfSpan = total / 2;
 
@@ -190,12 +187,6 @@ export function HeroCurvedGallery() {
   return (
     <div
       ref={containerRef}
-      onMouseEnter={() => {
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        pausedRef.current = false;
-      }}
       className="relative mx-auto h-[350px] w-full overflow-hidden sm:h-[440px] lg:h-[540px]"
       style={{
         perspective: "320px",

@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CategoryMorphShowcase } from "@/components/home/category-morph-showcase";
 import { HeroCurvedGallery } from "@/components/home/hero-curved-gallery";
 import { Navbar } from "@/components/layout/navbar";
@@ -26,8 +25,6 @@ import {
 import type { WeddingService } from "@/types";
 
 export default function HomePage() {
-  const router = useRouter();
-  const [heroQuery, setHeroQuery] = useState("");
   const [featuredServices, setFeaturedServices] = useState<WeddingService[]>([]);
   const [loadingServices, setLoadingServices] = useState(true);
   const [platformStats, setPlatformStats] = useState<{
@@ -117,17 +114,17 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 -mt-2 sm:-mt-4"
+            className="relative z-10 -mt-6 sm:-mt-10"
           >
             <HeroCurvedGallery />
           </motion.div>
 
-          {/* Centered Subtitle + Dark Search Prompt Bar + Live Stats */}
+          {/* Centered Subtitle + Dark Action Bar + Live Stats */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mx-auto -mt-8 max-w-2xl px-6 text-center sm:-mt-12"
+            className="relative z-10 mx-auto -mt-14 max-w-2xl px-6 text-center sm:-mt-20"
           >
             <p className="mx-auto max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
               Discover vetted photographers, venues, decorators and more.
@@ -135,52 +132,23 @@ export default function HomePage() {
               one calm place.
             </p>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const trimmed = heroQuery.trim();
-                router.push(
-                  trimmed
-                    ? `/services?search=${encodeURIComponent(trimmed)}`
-                    : "/services"
-                );
-              }}
-              className="mx-auto mt-7 flex max-w-md items-center gap-2 rounded-2xl bg-[#181B19] p-2 pl-4 shadow-[0_22px_50px_-20px_rgba(24,27,25,0.45)]"
-            >
-              <Search className="h-4 w-4 shrink-0 text-white/50" />
-              <input
-                type="text"
-                value={heroQuery}
-                onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder="Search venues, florists, photographers..."
-                className="w-full bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Search wedding services"
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-white text-[#181B19] transition-colors hover:bg-[#ECEFE9]"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </form>
-
-            {/* Quick Links & Live Platform Stats */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-6 text-xs font-medium uppercase tracking-[0.18em] text-foreground/75">
+            <div className="mx-auto mt-6 inline-flex items-center gap-4 rounded-2xl bg-[#181B19] p-2 pl-6 shadow-[0_22px_50px_-20px_rgba(24,27,25,0.45)]">
               <Link
                 href="/services"
-                className="transition-colors hover:text-primary"
+                className="text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:text-[#D7E2C8]"
               >
-                Explore Services →
+                Explore Services
               </Link>
               <Link
                 href="#how-it-works"
-                className="transition-colors hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#181B19] transition-colors hover:bg-[#ECEFE9]"
               >
-                How It Works
+                <span>How it works</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
-            <div className="mx-auto mt-9 grid max-w-md grid-cols-3 gap-6 border-t border-foreground/10 pt-6">
+            <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-6 pt-2">
               {[
                 {
                   value: platformStats ? String(platformStats.vendors) : "0",
