@@ -134,11 +134,11 @@ export function HeroCurvedGallery() {
         const isMobile = w < 640;
         const isTablet = w >= 640 && w < 1024;
 
-        // Deep concave cylinder: tiny center cards, tall vertical outer cards
+        // Slimmer width + taller vertical aspect for dramatic vertical side cards
         const radius = isMobile ? 420 : isTablet ? 580 : 760;
         const camZ = isMobile ? 95 : isTablet ? 155 : 220;
-        const cardWidth = isMobile ? 104 : isTablet ? 132 : 155;
-        const gapAngleDeg = isMobile ? 1.5 : 1.3;
+        const cardWidth = isMobile ? 76 : isTablet ? 96 : 112;
+        const gapAngleDeg = isMobile ? 1.2 : 1.1;
         const cardArcDeg = ((cardWidth / radius) * 180) / Math.PI;
         const stepDeg = cardArcDeg + gapAngleDeg;
 
@@ -208,7 +208,7 @@ export function HeroCurvedGallery() {
             }}
             href={`/services?category=${encodeURIComponent(item.category)}`}
             aria-label={item.alt}
-            className="group absolute left-1/2 top-1/2 aspect-[3/4.4] overflow-hidden rounded-none bg-muted will-change-transform"
+            className="group absolute left-1/2 top-1/2 aspect-[1/2.1] overflow-hidden rounded-none bg-muted will-change-transform"
           >
             <Image
               src={item.src}
