@@ -1,53 +1,69 @@
-# WedPlan: Wedding Planning Platform (Client)
+<div align="center">
+  <h1>WedPlan</h1>
+  <p><strong>Wedding Planning Platform</strong></p>
+  <p>
+    <a href="https://assignment9-prb14.vercel.app"><strong>Visit Live Website</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://assignment9-prb14-server.vercel.app"><strong>API Server</strong></a>
+  </p>
+</div>
 
-WedPlan is a wedding planning platform where couples discover curated wedding services and submit booking inquiries, vendors showcase their portfolios and upgrade via Stripe Checkout, and administrators moderate listings, members, and platform transactions.
+---
 
-## Important Features
+## Overview
 
-* **Public Service Discovery**: Explore featured wedding offerings, search by keyword, filter by category or city, and sort services by price in ascending or descending order.
-* **Authentication and Role Protection**: Powered by Better Auth with email credentials, Google OAuth, and server verified JWT tokens across dedicated Customer, Vendor, and Admin workspaces.
-* **Booking Inquiry Workflow**: Authenticated customers can request event dates on approved services, track status updates, and cancel pending requests.
-* **Vendor Studio Management**: Vendors publish services with multi image ImgBB uploads, manage service availability, respond to booking requests, and upgrade from the Free plan (up to 3 active services) to Premium via Stripe Checkout.
-* **Admin Moderation**: Administrators manage registered users (search, filter, block, and unblock), approve or reject pending services, and inspect verified Stripe transaction records.
+WedPlan is a full stack wedding marketplace and planning platform crafted to connect couples with vetted wedding photographers, venues, decorators, caterers, makeup artists, and bridal fashion studios. Instead of scattered spreadsheets and unverified listings, couples can explore curated offerings, compare transparent package pricing, and manage booking requests inside one calm editorial workspace.
+
+---
+
+## Core Capabilities
+
+### Couples and Guests
+* Browse approved wedding services with live search, category filtering, location filtering, and price sorting.
+* Inspect multi image service galleries, full package descriptions, and vendor details on dedicated service pages.
+* Submit event date booking requests with guest counts and custom celebration notes.
+* Track request statuses across pending, accepted, declined, and cancelled states from a personal booking workspace.
+* Subscribe to seasonal wedding notes directly from the platform footer.
+
+### Wedding Vendors
+* Publish new wedding services with multi photo uploads hosted via ImgBB.
+* Edit, pause, or remove published offerings at any time from the vendor inventory manager.
+* Review incoming couple inquiries and accept or decline bookings with one click.
+* Upgrade studio visibility through recurring Stripe Checkout subscription plans with automated webhook synchronization.
+
+### Platform Administrators
+* Monitor live platform metrics including registered users, active vendors, published services, pending approvals, and subscription revenue.
+* Moderate vendor service submissions by approving or rejecting listings before they appear publicly.
+* Manage user accounts, role assignments, and account access controls.
+* Audit Stripe subscription transactions and review newsletter subscribers from dedicated admin views.
+
+---
+
+## Design and Interactive Craft
+
+WedPlan moves away from generic dashboard templates in favor of a bespoke editorial aesthetic built on a calm botanical palette (`#F5F6F3`, `#ECEFE9`, `#1E352D`, and `#5B6049`):
+
+* **3D Curved Hero Gallery**: A continuous concave cylindrical perspective ribbon showcasing curated wedding photography above the fold.
+* **Morphing Category Showcase**: Smoothly expanding horizontal category cards with shifting ambient gradients on desktop and tactile interactive cards on mobile.
+* **Borderless Service Cards**: Clean magazine style service cards pairing crisp photography with uncluttered typography and right to left color wipe buttons.
+* **Sticky Layered Dome Showcase**: An interactive 3D spherical photo dome paired with a sticky curtain scroll transition into the planning journey section.
+* **Responsive Across Devices**: Tailored spacing, touch friendly navigation drawers, and adaptive 3D geometry across mobile, tablet, and desktop screens.
+
+---
 
 ## Technology Stack
 
-* **Framework**: Next.js 16 (App Router, TypeScript)
-* **Styling and UI**: Tailwind CSS v4, ShadCN UI, Framer Motion, Lucide Icons, Sonner
-* **Authentication**: Better Auth
-* **Media Hosting**: ImgBB API
-* **Payments**: Stripe Checkout (Test Mode)
+* **Frontend**: Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, GSAP, Lucide Icons, Sonner
+* **Backend**: Express.js, TypeScript, MongoDB
+* **Authentication**: Better Auth with Email/Password and Google OAuth
+* **Payments**: Stripe Checkout and Webhooks
+* **Media Hosting**: ImgBB Image Upload API
+* **Deployment**: Vercel
 
-## Installation Instructions
+---
 
-1. Clone the client repository:
-   ```bash
-   git clone https://github.com/sm-sayem-hossain/Assignment9-PRB14.git
-   cd Assignment9-PRB14
-   ```
+## Platform Architecture
 
-2. Install project dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env.local` file in the project root using `.env.example` as a template:
-   ```env
-   NEXT_PUBLIC_API_URL=http://localhost:5001
-   NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
-   ```
-
-## How to Run Locally
-
-1. Ensure the backend server is running on port 5001 (or your configured API port).
-2. Start the Next.js development server:
-   ```bash
-   npm run dev
-   ```
-3. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Live Website and Repositories
-
-* **Live Website**: [https://assignment9-prb14.vercel.app](https://assignment9-prb14.vercel.app)
-* **Client Repository**: [https://github.com/sm-sayem-hossain/Assignment9-PRB14](https://github.com/sm-sayem-hossain/Assignment9-PRB14)
-* **Server Repository**: [https://github.com/sm-sayem-hossain/Assignment9-PRB14-server](https://github.com/sm-sayem-hossain/Assignment9-PRB14-server)
+* **Live Web Application**: https://assignment9-prb14.vercel.app
+* **Backend API**: https://assignment9-prb14-server.vercel.app
+* **Role Based Access**: Dedicated workspaces for `customer`, `vendor`, and `admin` accounts with protected routes and read only profile views until editing is explicitly enabled.
