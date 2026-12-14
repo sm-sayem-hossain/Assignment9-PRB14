@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Loader2, Upload } from "lucide-react";
+import { Loader2, Pencil, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -29,6 +29,7 @@ function ProfileForm({
   const [image, setImage] = useState(user.image || "");
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -72,6 +73,7 @@ function ProfileForm({
         onUpdated(payload);
       }
       toast.success("Profile settings updated.");
+      setIsEditing(false);
     } catch (err) {
       const isNetworkError =
         err instanceof TypeError ||
@@ -81,6 +83,7 @@ function ProfileForm({
       if (isNetworkError) {
         onUpdated(payload);
         toast.success("Profile settings saved.");
+        setIsEditing(false);
       } else {
         toast.error(
           err instanceof Error ? err.message : "Failed to update profile."
@@ -91,8 +94,118 @@ function ProfileForm({
     }
   };
 
+  const handleCancelEdit = () => {
+    setName(user.name || "");
+    setBusinessName(user.businessName || "");
+    setPhone(user.phone || "");
+    setLocation(user.location || "");
+    setBio(user.bio || "");
+    setImage(user.image || "");
+    setIsEditing(false);
+  };
+
+  if (!isEditing) {
+    return (
+      <div className="max-w-2xl rounded-xl bg-card p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-5">
+            <div className="relative h-20 w-20 overflow-hidden rounded-full bg-cream">
+              {image ? (
+                <Image
+                  src={image}
+                  alt={name || "Profile photo"}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center font-serif text-2xl text-primary">
+                  {name ? name[0]?.toUpperCase() : "W"}
+                </div>
+              )}
+            </div>
+            <div>
+              <h2 className="font-serif text-2xl font-medium text-foreground">
+                {name || "WedPlan Member"}
+              </h2>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+                {user.role}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsEditing(true)}
+            className="group relative inline-flex h-10 cursor-pointer items-center gap-2 overflow-hidden rounded-lg bg-[#1E352D] px-5 text-xs font-semibold uppercase tracking-[0.16em] text-white"
+          >
+            <span className="absolute -inset-[1px] translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+            <Pencil className="relative z-10 h-3.5 w-3.5" />
+            <span className="relative z-10">Edit Profile</span>
+          </button>
+        </div>
+
+        <div className="mt-8 grid gap-6 border-t border-border/60 pt-6 sm:grid-cols-2">
+          <div>
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              Email Address
+            </p>
+            <p className="mt-1 text-sm font-medium text-foreground">
+              {user.email}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              Phone Number
+            </p>
+            <p className="mt-1 text-sm font-medium text-foreground">
+              {phone || "Not provided"}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              City / Location
+            </p>
+            <p className="mt-1 text-sm font-medium text-foreground">
+              {location || "Not provided"}
+            </p>
+          </div>
+          {user.role === "vendor" && (
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                Business Name
+              </p>
+              <p className="mt-1 text-sm font-medium text-foreground">
+                {businessName || "Not provided"}
+              </p>
+            </div>
+          )}
+          <div className="sm:col-span-2">
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              Short Bio
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-foreground/85">
+              {bio || "No bio added yet."}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-2xl rounded-xl bg-card p-8">
+      <div className="mb-6 flex items-center justify-between border-b border-border/60 pb-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          Editing Profile
+        </p>
+        <button
+          type="button"
+          onClick={handleCancelEdit}
+          className="cursor-pointer text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Cancel
+        </button>
+      </div>
       <form onSubmit={handleSave} className="space-y-6">
         <div className="flex flex-wrap items-center gap-6">
           <div className="relative h-20 w-20 overflow-hidden rounded-full bg-cream">
