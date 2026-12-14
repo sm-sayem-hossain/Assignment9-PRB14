@@ -29,16 +29,31 @@ import type { WeddingService } from "@/types";
 export default function HomePage() {
   const [featuredServices, setFeaturedServices] = useState<WeddingService[]>([]);
   const [loadingServices, setLoadingServices] = useState(true);
+  const [platformStats, setPlatformStats] = useState<{
+    vendors: number;
+    services: number;
+    bookings: number;
+  } | null>(null);
 
   useEffect(() => {
     let active = true;
     async function loadFeatured() {
       try {
-        const res = await apiRequest<{ services: WeddingService[] }>(
-          "/api/services?limit=6"
-        );
-        if (active && Array.isArray(res?.services) && res.services.length > 0) {
-          const visible = res.services.filter(
+        const [srvRes, statsRes] = await Promise.all([
+          apiRequest<{ services: WeddingService[] }>("/api/services?limit=6"),
+          apiRequest<{ vendors: number; services: number; bookings: number }>(
+            "/api/stats"
+          ).catch(() => null),
+        ]);
+        if (active && statsRes) {
+          setPlatformStats(statsRes);
+        }
+        if (
+          active &&
+          Array.isArray(srvRes?.services) &&
+          srvRes.services.length > 0
+        ) {
+          const visible = srvRes.services.filter(
             (s) => s.status === "approved" && s.isActive !== false
           );
           setFeaturedServices(
@@ -126,9 +141,18 @@ export default function HomePage() {
               {/* Stats */}
               <div className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-foreground/10 pt-8">
                 {[
-                  { value: "500+", label: "Vendors" },
-                  { value: "2,000+", label: "Weddings" },
-                  { value: "4.9", label: "Avg. rating" },
+                  {
+                    value: platformStats ? String(platformStats.vendors) : "—",
+                    label: "Vendors",
+                  },
+                  {
+                    value: platformStats ? String(platformStats.services) : "—",
+                    label: "Services",
+                  },
+                  {
+                    value: platformStats ? String(platformStats.bookings) : "—",
+                    label: "Bookings",
+                  },
                 ].map((stat) => (
                   <div key={stat.label}>
                     <p className="font-serif text-3xl font-medium text-foreground">
