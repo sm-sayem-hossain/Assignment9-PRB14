@@ -161,12 +161,18 @@ export function HeroCurvedGallery() {
           const theta = -rel * stepDeg;
           const absTheta = Math.abs(theta);
 
+          // Reduce vertical height in the center while keeping width the same
+          const edgeRatio = Math.min(absTheta / 75, 1);
+          const heightFactor = 0.54 + Math.pow(edgeRatio, 1.45) * 0.5;
+          const cardHeight = Math.round(cardWidth * 2.1 * heightFactor);
+
           // Hide cards wrapping around the back edge (> 86deg)
           const visible = absTheta < 86;
           const opacity =
             absTheta > 79 ? Math.max(0, 1 - (absTheta - 79) / 7) : 1;
 
           el.style.width = `${cardWidth}px`;
+          el.style.height = `${cardHeight}px`;
           el.style.transform = `translate3d(-50%, -50%, ${camZ}px) rotateY(${theta}deg) translateZ(${-radius}px)`;
           el.style.opacity = visible ? String(opacity) : "0";
           el.style.pointerEvents = visible ? "auto" : "none";
@@ -208,7 +214,7 @@ export function HeroCurvedGallery() {
             }}
             href={`/services?category=${encodeURIComponent(item.category)}`}
             aria-label={item.alt}
-            className="group absolute left-1/2 top-1/2 aspect-[1/2.1] overflow-hidden rounded-none bg-muted will-change-transform"
+            className="group absolute left-1/2 top-1/2 overflow-hidden rounded-none bg-muted will-change-transform"
           >
             <Image
               src={item.src}
