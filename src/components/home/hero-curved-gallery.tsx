@@ -71,17 +71,27 @@ const BASE_ITEMS: GalleryItem[] = [
     alt: "Floral tiered wedding cake",
     category: "Catering Services",
   },
+  {
+    src: "/images/service-rings.jpg",
+    alt: "Wedding rings detail",
+    category: "Photography & Videography",
+  },
+  {
+    src: "/images/service-evening.jpg",
+    alt: "Evening celebration lighting",
+    category: "Wedding Venues",
+  },
+  {
+    src: "/images/cat-photography.jpg",
+    alt: "Timeless wedding photography",
+    category: "Photography & Videography",
+  },
+  {
+    src: "/images/service-fashion-2.jpg",
+    alt: "Bridal gown & tailoring",
+    category: "Wedding Fashion",
+  },
 ];
-
-function getCardMetrics(x: number, halfWidth: number, baseWidth: number) {
-  const norm = x / Math.max(halfWidth, 1);
-  const absNorm = Math.min(Math.abs(norm), 1.45);
-  const scale = 0.5 + Math.pow(absNorm, 1.45) * 0.9;
-  const rotateYDeg = -norm * 26;
-  const projectedWidth =
-    baseWidth * scale * Math.max(Math.cos((rotateYDeg * Math.PI) / 180), 0.55);
-  return { norm, absNorm, scale, rotateYDeg, projectedWidth };
-}
 
 export function HeroCurvedGallery() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -100,85 +110,48 @@ export function HeroCurvedGallery() {
 
       const container = containerRef.current;
       if (container) {
-        const containerWidth = container.clientWidth;
-        const halfWidth = containerWidth / 2;
-        const baseWidth =
-          containerWidth < 640 ? 132 : containerWidth < 1024 ? 168 : 196;
-        const gap = containerWidth < 640 ? 8 : 12;
+        const w = container.clientWidth;
+        const isMobile = w < 640;
+        const isTablet = w >= 640 && w < 1024;
+
+        // True concave cylinder geometry: cards sit on the inner wall of a cylinder
+        const radius = isMobile ? 420 : isTablet ? 620 : 820;
+        const camZ = isMobile ? 160 : isTablet ? 270 : 400;
+        const cardWidth = isMobile ? 128 : isTablet ? 164 : 194;
+        const gapAngleDeg = isMobile ? 1.8 : 1.5;
+        const cardArcDeg = ((cardWidth / radius) * 180) / Math.PI;
+        const stepDeg = cardArcDeg + gapAngleDeg;
 
         if (!pausedRef.current) {
-          scrollIndex = (scrollIndex + dt * 0.42) % total;
+          scrollIndex = (scrollIndex + dt * 0.45) % total;
         }
 
-        const baseIdx = Math.floor(scrollIndex);
-        const frac = scrollIndex - baseIdx;
+        const halfSpan = total / 2;
 
-        // Place center-most slot first, then step left & right with equal visual gap
-        const slotCount = total;
-        const halfSlots = Math.floor(slotCount / 2);
-        const positions = new Array<number>(slotCount).fill(0);
+        BASE_ITEMS.forEach((_, idx) => {
+          const el = cardRefs.current[idx];
+          if (!el) return;
 
-        // Center slot (offset 0) shifts smoothly left by frac * (centerWidth + gap)
-        const centerMetrics = getCardMetrics(0, halfWidth, baseWidth);
-        const centerStep = centerMetrics.projectedWidth + gap;
-        const centerRel = 0;
-        const centerX = -frac * centerStep;
-        positions[halfSlots] = centerX;
+          // Shortest wrapped index distance from current scrollIndex
+          let rel = idx - scrollIndex;
+          while (rel < -halfSpan) rel += total;
+          while (rel >= halfSpan) rel -= total;
 
-        // Walk right from center
-        let prevX = centerX;
-        let prevW = getCardMetrics(prevX, halfWidth, baseWidth).projectedWidth;
-        for (let step = 1; step <= halfSlots - 1; step++) {
-          const slot = halfSlots + step;
-          // Two-pass estimate for exact edge-to-edge gap
-          const roughX = prevX + prevW + gap;
-          const nextW = getCardMetrics(roughX, halfWidth, baseWidth).projectedWidth;
-          const exactX = prevX + prevW / 2 + gap + nextW / 2;
-          positions[slot] = exactX;
-          prevX = exactX;
-          prevW = getCardMetrics(exactX, halfWidth, baseWidth).projectedWidth;
-        }
+          // Positive theta rotates the -Z wall card toward the left in CSS 3D
+          const theta = -rel * stepDeg;
+          const absTheta = Math.abs(theta);
 
-        // Walk left from center
-        prevX = centerX;
-        prevW = getCardMetrics(prevX, halfWidth, baseWidth).projectedWidth;
-        for (let step = 1; step <= halfSlots; step++) {
-          const slot = halfSlots - step;
-          const roughX = prevX - prevW - gap;
-          const nextW = getCardMetrics(roughX, halfWidth, baseWidth).projectedWidth;
-          const exactX = prevX - prevW / 2 - gap - nextW / 2;
-          positions[slot] = exactX;
-          prevX = exactX;
-          prevW = getCardMetrics(exactX, halfWidth, baseWidth).projectedWidth;
-        }
-
-        // Apply transforms to the mapped DOM card for each item
-        for (let slot = 0; slot < slotCount; slot++) {
-          const relSlot = slot - halfSlots + centerRel;
-          const itemIdx = (((baseIdx + relSlot) % total) + total) % total;
-          const el = cardRefs.current[itemIdx];
-          if (!el) continue;
-
-          const x = positions[slot];
-          const { absNorm, scale, rotateYDeg } = getCardMetrics(
-            x,
-            halfWidth,
-            baseWidth
-          );
-          const translateZ = Math.pow(absNorm, 1.4) * 110 - 60;
-          const zIndex = Math.round(absNorm * 40);
-          const edgeBlur =
-            absNorm > 0.72 ? Math.min((absNorm - 0.72) * 7.5, 4.5) : 0;
+          // Hide cards wrapping around the back edge (> 86deg)
+          const visible = absTheta < 84;
           const opacity =
-            absNorm > 1.28 ? Math.max(0, 1 - (absNorm - 1.28) * 5) : 1;
+            absTheta > 74 ? Math.max(0, 1 - (absTheta - 74) / 10) : 1;
 
-          el.style.width = `${baseWidth}px`;
-          el.style.transform = `translate3d(${x - baseWidth / 2}px, -50%, ${translateZ}px) rotateY(${rotateYDeg}deg) scale(${scale})`;
-          el.style.filter =
-            edgeBlur > 0.1 ? `blur(${edgeBlur.toFixed(1)}px)` : "none";
-          el.style.zIndex = String(zIndex);
-          el.style.opacity = String(opacity);
-        }
+          el.style.width = `${cardWidth}px`;
+          el.style.transform = `translate3d(-50%, -50%, ${camZ}px) rotateY(${theta}deg) translateZ(${-radius}px)`;
+          el.style.opacity = visible ? String(opacity) : "0";
+          el.style.pointerEvents = visible ? "auto" : "none";
+          el.style.zIndex = String(Math.round(absTheta * 10));
+        });
       }
 
       rafId = requestAnimationFrame(updateTransforms);
@@ -197,14 +170,10 @@ export function HeroCurvedGallery() {
       onMouseLeave={() => {
         pausedRef.current = false;
       }}
-      className="relative mx-auto h-[290px] w-full overflow-hidden sm:h-[360px] lg:h-[410px]"
+      className="relative mx-auto h-[260px] w-full overflow-hidden sm:h-[330px] lg:h-[390px]"
       style={{
-        perspective: "1100px",
+        perspective: "560px",
         perspectiveOrigin: "50% 50%",
-        maskImage:
-          "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-        WebkitMaskImage:
-          "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
       }}
     >
       <div
@@ -219,13 +188,13 @@ export function HeroCurvedGallery() {
             }}
             href={`/services?category=${encodeURIComponent(item.category)}`}
             aria-label={item.alt}
-            className="group absolute left-1/2 top-1/2 aspect-[3/4] overflow-hidden rounded-none bg-muted shadow-[0_20px_45px_-20px_rgba(24,27,25,0.35)] will-change-transform"
+            className="group absolute left-1/2 top-1/2 aspect-[4/4.6] overflow-hidden rounded-none bg-muted will-change-transform"
           >
             <Image
               src={item.src}
               alt={item.alt}
               fill
-              priority={idx < 6}
+              priority={idx < 8}
               sizes="240px"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
