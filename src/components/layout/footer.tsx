@@ -4,19 +4,37 @@ import Link from "next/link";
 import { useState } from "react";
 import { Mail, MapPin, Phone, Globe, Camera, Share2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
+import { apiRequest } from "@/lib/api";
 import { WEDDING_CATEGORIES } from "@/types";
 
 export function Footer() {
   const [email, setEmail] = useState("");
+  const [subscribing, setSubscribing] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) {
+    const trimmed = email.trim();
+    if (!trimmed) {
       toast.error("Please enter your email address.");
       return;
     }
-    toast.success("You are subscribed to WedPlan seasonal wedding notes.");
-    setEmail("");
+    try {
+      setSubscribing(true);
+      const res = await apiRequest<{ message?: string }>("/api/subscribers", {
+        method: "POST",
+        body: JSON.stringify({ email: trimmed }),
+      });
+      toast.success(
+        res?.message || "You are subscribed to WedPlan seasonal wedding notes."
+      );
+      setEmail("");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Could not subscribe right now."
+      );
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   return (
@@ -62,9 +80,10 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D7E2C8] px-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#1E352D] transition-colors hover:bg-white"
+                disabled={subscribing}
+                className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D7E2C8] px-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#1E352D] transition-colors hover:bg-white disabled:opacity-60"
               >
-                <span>Subscribe</span>
+                <span>{subscribing ? "Saving..." : "Subscribe"}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </form>
