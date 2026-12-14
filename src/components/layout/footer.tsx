@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone, Instagram, Facebook, Globe } from "lucide-react";
+import { Mail, MapPin, Phone, Globe, Camera, Share2 } from "lucide-react";
 import { WEDDING_CATEGORIES } from "@/types";
 
 export function Footer() {
@@ -29,7 +29,7 @@ export function Footer() {
                 aria-label="WedPlan on Instagram"
                 className="text-[#E7DCE0] transition-colors hover:text-white"
               >
-                <Instagram className="h-4 w-4" />
+                <Camera className="h-4 w-4" />
               </a>
               <a
                 href="https://facebook.com"
@@ -38,7 +38,7 @@ export function Footer() {
                 aria-label="WedPlan on Facebook"
                 className="text-[#E7DCE0] transition-colors hover:text-white"
               >
-                <Facebook className="h-4 w-4" />
+                <Share2 className="h-4 w-4" />
               </a>
               <a
                 href="https://wedplan.example.com"

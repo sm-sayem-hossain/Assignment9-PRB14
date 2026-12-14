@@ -7,7 +7,7 @@ import { Edit3, Loader2, PlusCircle, Power, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -211,15 +211,16 @@ export default function VendorMyServicesPage() {
       subtitle="Manage your wedding packages, monitor admin approval status, and control listing availability."
     >
       <div className="mb-8 flex justify-end">
-        <Button
-          asChild
-          className="h-10 bg-primary text-primary-foreground hover:bg-primary/90"
+        <Link
+          href="/dashboard/vendor/add-service"
+          className={cn(
+            buttonVariants({ variant: "default" }),
+            "h-10 bg-primary text-primary-foreground hover:bg-primary/90"
+          )}
         >
-          <Link href="/dashboard/vendor/add-service">
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Add New Service
-          </Link>
-        </Button>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Add New Service
+        </Link>
       </div>
 
       {loading ? (
@@ -237,12 +238,15 @@ export default function VendorMyServicesPage() {
             Create your first wedding service listing to appear in the WedPlan
             directory after approval.
           </p>
-          <Button
-            asChild
-            className="mt-6 bg-primary text-primary-foreground hover:bg-primary/90"
+          <Link
+            href="/dashboard/vendor/add-service"
+            className={cn(
+              buttonVariants({ variant: "default" }),
+              "mt-6 bg-primary text-primary-foreground hover:bg-primary/90"
+            )}
           >
-            <Link href="/dashboard/vendor/add-service">Add Service</Link>
-          </Button>
+            Add Service
+          </Link>
         </div>
       ) : (
         <div className="space-y-5">

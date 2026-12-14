@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -248,12 +248,15 @@ export default function ServiceDetailsPage({
               The wedding service you are looking for may have been removed or
               the link is invalid.
             </p>
-            <Button
-              asChild
-              className="mt-7 bg-primary text-primary-foreground hover:bg-primary/90"
+            <Link
+              href="/services"
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "mt-7 bg-primary text-primary-foreground hover:bg-primary/90"
+              )}
             >
-              <Link href="/services">Explore Available Services</Link>
-            </Button>
+              Explore Available Services
+            </Link>
           </div>
         ) : (
           <div className="mt-8 grid gap-12 lg:grid-cols-12">
@@ -368,14 +371,15 @@ export default function ServiceDetailsPage({
                         Your booking request is now pending vendor review. Track
                         updates anytime from your dashboard.
                       </p>
-                      <Button
-                        asChild
-                        className="mt-5 w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                      <Link
+                        href="/dashboard/customer/bookings"
+                        className={cn(
+                          buttonVariants({ variant: "default" }),
+                          "mt-5 w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                        )}
                       >
-                        <Link href="/dashboard/customer/bookings">
-                          View My Bookings
-                        </Link>
-                      </Button>
+                        View My Bookings
+                      </Link>
                     </div>
                   ) : !showBookingForm ? (
                     <Button

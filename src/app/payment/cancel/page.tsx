@@ -4,7 +4,8 @@ import Link from "next/link";
 import { XCircle } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function PaymentCancelPage() {
   return (
@@ -24,17 +25,24 @@ export default function PaymentCancelPage() {
             remains on its current plan, and you can upgrade anytime.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button
-              asChild
-              className="h-11 bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+            <Link
+              href="/dashboard/vendor/subscription"
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "h-11 bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+              )}
             >
-              <Link href="/dashboard/vendor/subscription">
-                Return to Subscription Plans
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="h-11 px-6">
-              <Link href="/dashboard/vendor">Back to Dashboard</Link>
-            </Button>
+              Return to Subscription Plans
+            </Link>
+            <Link
+              href="/dashboard/vendor"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "h-11 px-6"
+              )}
+            >
+              Back to Dashboard
+            </Link>
           </div>
         </div>
       </main>

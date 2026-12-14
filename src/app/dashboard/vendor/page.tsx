@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { ArrowRight, PlusCircle } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiRequest, formatCurrency, formatDate } from "@/lib/api";
 import type { BookingRequest, WeddingService } from "@/types";
@@ -100,16 +101,16 @@ export default function VendorOverviewPage() {
             <h2 className="font-serif text-2xl font-medium text-foreground">
               Your Services
             </h2>
-            <Button
-              asChild
-              size="sm"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            <Link
+              href="/dashboard/vendor/add-service"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "bg-primary text-primary-foreground hover:bg-primary/90"
+              )}
             >
-              <Link href="/dashboard/vendor/add-service">
-                <PlusCircle className="mr-1.5 h-4 w-4" />
-                Add Service
-              </Link>
-            </Button>
+              <PlusCircle className="mr-1.5 h-4 w-4" />
+              Add Service
+            </Link>
           </div>
           {services.length === 0 ? (
             <p className="mt-6 text-sm text-muted-foreground">

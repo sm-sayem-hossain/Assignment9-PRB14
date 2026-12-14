@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, LayoutDashboard, Settings, LogOut, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { useAuth, getDashboardPathForRole } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -94,11 +94,7 @@ export function Navbar() {
             <div className="h-9 w-28 animate-pulse rounded-md bg-muted" />
           ) : user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="flex items-center gap-3 rounded-md py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-muted/70 focus:outline-none"
-                >
+              <DropdownMenuTrigger className="flex items-center gap-3 rounded-md py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-muted/70 focus:outline-none">
                   <Avatar className="h-8 w-8">
                     <AvatarImage src={user.image} alt={user.name} />
                     <AvatarFallback className="bg-primary/15 text-xs font-medium text-primary">
@@ -114,7 +110,6 @@ export function Navbar() {
                     </p>
                   </div>
                   <ChevronDown className="h-4 w-4 text-muted-foreground" />
-                </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
@@ -129,17 +124,19 @@ export function Navbar() {
                   </p>
                 </div>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href={dashboardHref} className="cursor-pointer gap-2.5">
-                    <LayoutDashboard className="h-4 w-4 text-primary" />
-                    <span>Dashboard</span>
-                  </Link>
+                <DropdownMenuItem
+                  onClick={() => router.push(dashboardHref)}
+                  className="cursor-pointer gap-2.5"
+                >
+                  <LayoutDashboard className="h-4 w-4 text-primary" />
+                  <span>Dashboard</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/profile" className="cursor-pointer gap-2.5">
-                    <Settings className="h-4 w-4 text-primary" />
-                    <span>Profile Settings</span>
-                  </Link>
+                <DropdownMenuItem
+                  onClick={() => router.push("/profile")}
+                  className="cursor-pointer gap-2.5"
+                >
+                  <Settings className="h-4 w-4 text-primary" />
+                  <span>Profile Settings</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -159,12 +156,15 @@ export function Navbar() {
               >
                 Sign In
               </Link>
-              <Button
-                asChild
-                className="h-10 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+              <Link
+                href="/sign-up"
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "h-10 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+                )}
               >
-                <Link href="/sign-up">Sign Up</Link>
-              </Button>
+                Sign Up
+              </Link>
             </>
           )}
         </div>
@@ -172,10 +172,11 @@ export function Navbar() {
         {/* Mobile Menu */}
         <div className="md:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Open menu">
-                <Menu className="h-5 w-5" />
-              </Button>
+            <SheetTrigger
+              aria-label="Open menu"
+              className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+            >
+              <Menu className="h-5 w-5" />
             </SheetTrigger>
             <SheetContent side="right" className="w-72 bg-background p-6">
               <SheetHeader className="text-left">
@@ -240,21 +241,26 @@ export function Navbar() {
                   </>
                 ) : (
                   <div className="flex flex-col gap-3">
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="w-full"
+                    <Link
+                      href="/sign-in"
                       onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        buttonVariants({ variant: "outline" }),
+                        "w-full"
+                      )}
                     >
-                      <Link href="/sign-in">Sign In</Link>
-                    </Button>
-                    <Button
-                      asChild
-                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                      Sign In
+                    </Link>
+                    <Link
+                      href="/sign-up"
                       onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        buttonVariants({ variant: "default" }),
+                        "w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                      )}
                     >
-                      <Link href="/sign-up">Sign Up</Link>
-                    </Button>
+                      Sign Up
+                    </Link>
                   </div>
                 )}
               </div>

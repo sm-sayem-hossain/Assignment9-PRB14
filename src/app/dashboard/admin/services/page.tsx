@@ -183,7 +183,10 @@ export default function AdminManageServicesPage() {
           />
         </div>
         <div className="md:col-span-3">
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
+          <Select
+            value={statusFilter}
+            onValueChange={(v) => v && setStatusFilter(v)}
+          >
             <SelectTrigger className="h-11 bg-background">
               <SelectValue placeholder="All Statuses" />
             </SelectTrigger>
@@ -196,7 +199,10 @@ export default function AdminManageServicesPage() {
           </Select>
         </div>
         <div className="md:col-span-3">
-          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+          <Select
+            value={categoryFilter}
+            onValueChange={(v) => v && setCategoryFilter(v)}
+          >
             <SelectTrigger className="h-11 bg-background">
               <SelectValue placeholder="All Categories" />
             </SelectTrigger>

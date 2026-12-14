@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiRequest, formatDate } from "@/lib/api";
 import type { BookingRequest } from "@/types";
@@ -92,19 +93,16 @@ export default function CustomerOverviewPage() {
               Review latest responses from your chosen wedding vendors.
             </p>
           </div>
-          <Button
-            asChild
-            variant="outline"
-            className="h-10 bg-background text-sm"
+          <Link
+            href="/dashboard/customer/bookings"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "inline-flex h-10 items-center gap-2 bg-background text-sm"
+            )}
           >
-            <Link
-              href="/dashboard/customer/bookings"
-              className="inline-flex items-center gap-2"
-            >
-              <span>View All Bookings</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
+            <span>View All Bookings</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         {loading ? (
@@ -121,12 +119,15 @@ export default function CustomerOverviewPage() {
               Explore curated venues, photographers, and florists to send your
               first inquiry.
             </p>
-            <Button
-              asChild
-              className="mt-5 bg-primary text-primary-foreground hover:bg-primary/90"
+            <Link
+              href="/services"
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "mt-5 bg-primary text-primary-foreground hover:bg-primary/90"
+              )}
             >
-              <Link href="/services">Explore Wedding Services</Link>
-            </Button>
+              Explore Wedding Services
+            </Link>
           </div>
         ) : (
           <div className="mt-6 space-y-3">

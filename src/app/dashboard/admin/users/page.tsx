@@ -172,7 +172,10 @@ export default function AdminManageUsersPage() {
           />
         </div>
         <div className="sm:col-span-4">
-          <Select value={roleFilter} onValueChange={setRoleFilter}>
+          <Select
+            value={roleFilter}
+            onValueChange={(v) => v && setRoleFilter(v)}
+          >
             <SelectTrigger className="h-11 bg-background">
               <SelectValue placeholder="Filter by role" />
             </SelectTrigger>

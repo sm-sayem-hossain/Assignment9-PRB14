@@ -8,7 +8,8 @@ import { Loader2, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -196,14 +197,15 @@ export default function VendorAddServicePage() {
               Upgrade to Premium to publish unlimited wedding services.
             </p>
           </div>
-          <Button
-            asChild
-            className="bg-primary text-primary-foreground hover:bg-primary/90"
+          <Link
+            href="/dashboard/vendor/subscription"
+            className={cn(
+              buttonVariants({ variant: "default" }),
+              "bg-primary text-primary-foreground hover:bg-primary/90"
+            )}
           >
-            <Link href="/dashboard/vendor/subscription">
-              Upgrade to Premium
-            </Link>
-          </Button>
+            Upgrade to Premium
+          </Link>
         </div>
       )}
 

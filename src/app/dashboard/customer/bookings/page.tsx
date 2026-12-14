@@ -7,7 +7,7 @@ import { Calendar, Eye, Loader2, MapPin, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -116,12 +116,15 @@ export default function CustomerBookingsPage() {
             Browse our wedding collective to request availability for your event
             date.
           </p>
-          <Button
-            asChild
-            className="mt-6 bg-primary text-primary-foreground hover:bg-primary/90"
+          <Link
+            href="/services"
+            className={cn(
+              buttonVariants({ variant: "default" }),
+              "mt-6 bg-primary text-primary-foreground hover:bg-primary/90"
+            )}
           >
-            <Link href="/services">Browse Services</Link>
-          </Button>
+            Browse Services
+          </Link>
         </div>
       ) : (
         <div className="space-y-5">

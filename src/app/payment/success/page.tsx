@@ -7,7 +7,8 @@ import { CheckCircle2, Clock, Loader2 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { apiRequest, formatCurrency } from "@/lib/api";
 
 interface VerifiedPaymentInfo {
@@ -89,17 +90,24 @@ function PaymentSuccessContent() {
               </p>
             ) : null}
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Button
-                asChild
-                className="h-11 bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+              <Link
+                href="/dashboard/vendor/add-service"
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "h-11 bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+                )}
               >
-                <Link href="/dashboard/vendor/add-service">
-                  Add New Service
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className="h-11 px-6">
-                <Link href="/dashboard/vendor">Go to Vendor Dashboard</Link>
-              </Button>
+                Add New Service
+              </Link>
+              <Link
+                href="/dashboard/vendor"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "h-11 px-6"
+                )}
+              >
+                Go to Vendor Dashboard
+              </Link>
             </div>
           </>
         ) : (
@@ -113,14 +121,15 @@ function PaymentSuccessContent() {
               webhook completes. Please refresh your subscription dashboard in a
               moment.
             </p>
-            <Button
-              asChild
-              className="mt-8 h-11 bg-primary px-7 text-primary-foreground hover:bg-primary/90"
+            <Link
+              href="/dashboard/vendor/subscription"
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "mt-8 h-11 bg-primary px-7 text-primary-foreground hover:bg-primary/90"
+              )}
             >
-              <Link href="/dashboard/vendor/subscription">
-                Check Subscription Status
-              </Link>
-            </Button>
+              Check Subscription Status
+            </Link>
           </>
         )}
       </div>

@@ -133,7 +133,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    syncBackendJwtAndProfile();
+    let mounted = true;
+    Promise.resolve().then(() => {
+      if (mounted) {
+        void syncBackendJwtAndProfile();
+      }
+    });
+    return () => {
+      mounted = false;
+    };
   }, [syncBackendJwtAndProfile]);
 
   const loginWithCredentials = async (
@@ -205,7 +213,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     payload: SignUpPayload
   ): Promise<UserProfile> => {
     try {
-      const signUpCall = authClient.signUp.email as (
+      const signUpCall = authClient.signUp.email as unknown as (
         data: Record<string, unknown>
       ) => Promise<{ error?: { message?: string } | null }>;
 

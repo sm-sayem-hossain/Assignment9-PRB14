@@ -34,13 +34,6 @@ function BrowseServicesContent() {
   const [sortBy, setSortBy] = useState<SortOption>("newest");
 
   useEffect(() => {
-    const paramCat = searchParams.get("category");
-    if (paramCat) {
-      setSelectedCategory(paramCat);
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
     let active = true;
     async function fetchServices() {
       setLoading(true);
@@ -164,7 +157,7 @@ function BrowseServicesContent() {
             <div className="md:col-span-3">
               <Select
                 value={selectedCategory}
-                onValueChange={setSelectedCategory}
+                onValueChange={(v) => v && setSelectedCategory(v)}
               >
                 <SelectTrigger className="h-11 bg-background text-sm">
                   <SelectValue placeholder="All Categories" />
@@ -183,7 +176,7 @@ function BrowseServicesContent() {
             <div className="md:col-span-2">
               <Select
                 value={selectedLocation}
-                onValueChange={setSelectedLocation}
+                onValueChange={(v) => v && setSelectedLocation(v)}
               >
                 <SelectTrigger className="h-11 bg-background text-sm">
                   <SelectValue placeholder="All Locations" />

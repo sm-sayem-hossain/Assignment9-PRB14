@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function NotFoundPage() {
   return (
@@ -19,15 +20,21 @@ export default function NotFoundPage() {
           directory or homepage.
         </p>
         <div className="mt-8 flex gap-4">
-          <Button
-            asChild
-            className="h-11 bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+          <Link
+            href="/"
+            className={cn(
+              buttonVariants({ variant: "default" }),
+              "h-11 bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+            )}
           >
-            <Link href="/">Return Home</Link>
-          </Button>
-          <Button asChild variant="outline" className="h-11 px-6">
-            <Link href="/services">Browse Services</Link>
-          </Button>
+            Return Home
+          </Link>
+          <Link
+            href="/services"
+            className={cn(buttonVariants({ variant: "outline" }), "h-11 px-6")}
+          >
+            Browse Services
+          </Link>
         </div>
       </main>
       <Footer />

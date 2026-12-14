@@ -13,7 +13,8 @@ import {
   StaggerCard,
   StaggerGrid,
 } from "@/components/motion/reveal";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiRequest } from "@/lib/api";
 import {
@@ -100,16 +101,16 @@ export default function HomePage() {
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Button
-                  asChild
-                  size="lg"
-                  className="h-12 rounded-md bg-primary px-7 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+                <Link
+                  href="/services"
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "inline-flex h-12 items-center gap-2 rounded-md bg-primary px-7 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+                  )}
                 >
-                  <Link href="/services" className="inline-flex items-center gap-2">
-                    <span>Explore Wedding Services</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
+                  <span>Explore Wedding Services</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
                 <Link
                   href="/sign-up"
                   className="inline-flex h-12 items-center px-4 text-sm font-medium text-foreground/85 transition-colors hover:text-primary"
@@ -193,13 +194,15 @@ export default function HomePage() {
                   </span>
                 </h2>
               </div>
-              <Button
-                asChild
-                variant="outline"
-                className="h-10 rounded-md bg-transparent px-5 text-sm font-medium hover:bg-card"
+              <Link
+                href="/services"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "h-10 rounded-md bg-transparent px-5 text-sm font-medium hover:bg-card"
+                )}
               >
-                <Link href="/services">Browse All Services</Link>
-              </Button>
+                Browse All Services
+              </Link>
             </EditorialReveal>
 
             {loadingServices ? (
@@ -320,13 +323,15 @@ export default function HomePage() {
             </StaggerGrid>
 
             <EditorialReveal delay={0.15} className="mt-12 text-center">
-              <Button
-                asChild
-                size="lg"
-                className="h-12 rounded-md bg-[#FAF7F2] px-8 text-sm font-medium text-foreground shadow-none hover:bg-white"
+              <Link
+                href="/services"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-12 rounded-md bg-[#FAF7F2] px-8 text-sm font-medium text-foreground shadow-none hover:bg-white"
+                )}
               >
-                <Link href="/services">Start Exploring Services</Link>
-              </Button>
+                Start Exploring Services
+              </Link>
             </EditorialReveal>
           </div>
         </section>
