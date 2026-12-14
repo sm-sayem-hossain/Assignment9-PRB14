@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { CategoryMorphShowcase } from "@/components/home/category-morph-showcase";
 import { HeroCurvedGallery } from "@/components/home/hero-curved-gallery";
+import DomeGallery from "@/components/DomeGallery";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ServiceCard } from "@/components/shared/service-card";
@@ -20,7 +21,6 @@ import {
   HERO_FEATURES,
   HOW_IT_WORKS_STEPS,
   SEED_SERVICES,
-  WHY_CHOOSE_POINTS,
 } from "@/data/wedding-data";
 import type { WeddingService } from "@/types";
 
@@ -308,65 +308,16 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Required Section: Why Choose WedPlan? (Modern Editorial Bento) */}
-        <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
-          <div className="grid items-start gap-12 lg:grid-cols-12">
-            {/* Left: Editorial Intro + Botanical Image */}
-            <EditorialReveal className="lg:col-span-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-primary">
-                Why Choose WedPlan
-              </p>
-              <h2 className="mt-3 font-serif text-4xl font-light leading-[1.12] tracking-tight text-foreground sm:text-5xl">
-                Excellence at the{" "}
-                <span className="italic font-normal text-primary">heart</span>{" "}
-                of your celebration
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Thoughtfully vetted vendors, transparent proposals, and calm
-                coordination from first inquiry to wedding day.
-              </p>
-
-              <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted">
-                <Image
-                  src="/images/cat-decoration.jpg"
-                  alt="Curated bridal floral centerpiece and silk ribbon bouquet"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
-            </EditorialReveal>
-
-            {/* Right: 2x2 Clean Tonal Pillars */}
-            <AnimatedContent
-              distance={65}
-              direction="vertical"
-              duration={0.8}
-              ease="power3.out"
-              stagger={0.08}
-              threshold={0.1}
-              className="grid gap-6 sm:grid-cols-2 lg:col-span-7 lg:pt-4"
-            >
-              {WHY_CHOOSE_POINTS.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className="flex flex-col justify-between rounded-2xl bg-[#F7F8F6] p-8 transition-colors duration-300 hover:bg-[#EFF2EC]"
-                >
-                  <span className="font-serif text-4xl font-light italic text-[#5B6049]">
-                    0{idx + 1}
-                  </span>
-                  <div className="mt-8">
-                    <h3 className="font-serif text-2xl font-medium text-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </AnimatedContent>
-          </div>
+        {/* Gallery Section */}
+        <section className="relative h-screen w-full overflow-hidden">
+          <DomeGallery
+            fit={0.8}
+            minRadius={600}
+            maxVerticalRotationDeg={0}
+            segments={34}
+            dragDampening={2}
+            grayscale
+          />
         </section>
 
         {/* Additional Section: How WedPlan Works (Deep Botanical Emerald Contrast) */}
