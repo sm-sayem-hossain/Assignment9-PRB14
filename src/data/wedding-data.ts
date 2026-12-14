@@ -1,3 +1,4 @@
+import { Gem, MapPin, Leaf, Heart, type LucideIcon } from "lucide-react";
 import type { WeddingCategory, WeddingService } from "@/types";
 
 export const CATEGORY_DETAILS: {
@@ -34,6 +35,33 @@ export const CATEGORY_DETAILS: {
     title: "Wedding Fashion",
     subtitle: "Couture bridal gowns, veils & bespoke tailoring",
     image: "/images/cat-fashion.jpg",
+  },
+];
+
+export const HERO_FEATURES: {
+  icon: LucideIcon;
+  title: string;
+  subtitle: string;
+}[] = [
+  {
+    icon: Gem,
+    title: "Curated Vendors",
+    subtitle: "Vetted Wedding Experts",
+  },
+  {
+    icon: MapPin,
+    title: "Beautiful Venues",
+    subtitle: "Historic & Scenic Locations",
+  },
+  {
+    icon: Leaf,
+    title: "Good Company",
+    subtitle: "Family & Friends",
+  },
+  {
+    icon: Heart,
+    title: "Brighter Days",
+    subtitle: "Planned With Love",
   },
 ];
 

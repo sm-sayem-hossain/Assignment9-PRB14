@@ -36,28 +36,28 @@
 }
 
 :root {
-  --background: #FAF7F2;
-  --foreground: #2D2426;
+  --background: #FFFFFF;
+  --foreground: #181B19;
   --card: #FFFFFF;
-  --card-foreground: #2D2426;
+  --card-foreground: #181B19;
   --popover: #FFFFFF;
-  --popover-foreground: #2D2426;
-  --primary: #B87364;
+  --popover-foreground: #181B19;
+  --primary: #5B6049;
   --primary-foreground: #FFFFFF;
-  --secondary: #F2ECE4;
-  --secondary-foreground: #2D2426;
-  --muted: #F4EFE8;
-  --muted-foreground: #6E6365;
-  --accent: #F4EFE8;
-  --accent-foreground: #2D2426;
+  --secondary: #F4F5F2;
+  --secondary-foreground: #181B19;
+  --muted: #F5F6F4;
+  --muted-foreground: #646A66;
+  --accent: #F4F5F2;
+  --accent-foreground: #181B19;
   --destructive: #B44848;
-  --border: #EAE2D7;
-  --input: #E3D9CD;
-  --ring: #B87364;
-  --sage: #737E61;
-  --plum: #4A353B;
-  --cream: #F5F1EB;
-  --radius: 0.5rem;
+  --border: #E8EAE6;
+  --input: #DFE2DC;
+  --ring: #5B6049;
+  --sage: #5B6049;
+  --plum: #1E352D;
+  --cream: #F7F8F6;
+  --radius: 0.625rem;
 }
 
 @layer base {
@@ -68,6 +68,6 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-foreground;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-foreground;
   }
 }

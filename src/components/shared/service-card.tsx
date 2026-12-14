@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/components/providers/auth-provider";
 import { formatCurrency } from "@/lib/api";
@@ -20,80 +20,69 @@ export function ServiceCard({ service }: { service: WeddingService }) {
       : service.vendorName) ||
     "WedPlan Artisan";
 
-  const isPremiumVendor =
-    service.vendorPlan === "premium" ||
-    (typeof service.vendorId === "object" &&
-      service.vendorId.subscriptionPlan === "premium");
-
   const handleViewDetails = () => {
     if (!user) {
       toast.info("Please sign in to view full details and send booking requests.");
-      router.push(`/sign-in?redirect=${encodeURIComponent(`/services/${service._id}`)}`);
+      router.push(
+        `/sign-in?redirect=${encodeURIComponent(`/services/${service._id}`)}`
+      );
       return;
     }
     router.push(`/services/${service._id}`);
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg bg-card transition-shadow duration-300 hover:shadow-[0_14px_40px_-14px_rgba(45,36,38,0.12)]">
-      <div
-        onClick={handleViewDetails}
-        className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-muted"
-      >
+    <article
+      onClick={handleViewDetails}
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-card transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(30,27,24,0.18)]"
+    >
+      {/* Editorial Image Frame */}
+      <div className="relative aspect-[5/4] w-full overflow-hidden bg-muted">
         <Image
           src={coverImage}
           alt={service.serviceName}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       </div>
 
+      {/* Editorial Card Body */}
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-primary">
-          {service.category}
-        </p>
-
-        <h3
-          onClick={handleViewDetails}
-          className="mt-2 cursor-pointer font-serif text-2xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary"
-        >
-          {service.serviceName}
-        </h3>
-
-        <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
-          <span className="truncate">
-            By <span className="font-medium text-foreground/85">{vendorDisplay}</span>
-            {isPremiumVendor && (
-              <span className="ml-1.5 text-[11px] italic text-sage">
-                (Featured)
-              </span>
-            )}
-          </span>
-          <span className="flex shrink-0 items-center gap-1 pl-2">
-            <MapPin className="h-3.5 w-3.5 text-primary/80" />
+        <div className="flex items-center justify-between gap-3 text-[10px] font-medium uppercase tracking-[0.18em] text-primary">
+          <span className="truncate">{service.category}</span>
+          <span className="flex shrink-0 items-center gap-1 text-muted-foreground">
+            <MapPin className="h-3 w-3 text-primary/70" />
             {service.location}
           </span>
         </div>
 
-        <div className="mt-auto flex items-center justify-between pt-6">
-          <div>
-            <span className="block text-[11px] uppercase tracking-wider text-muted-foreground">
-              Starting at
-            </span>
-            <span className="font-serif text-2xl font-medium text-foreground">
-              {formatCurrency(service.price)}
+        <h3 className="mt-3 font-serif text-[1.45rem] font-normal leading-[1.22] text-foreground transition-colors group-hover:text-primary">
+          {service.serviceName}
+        </h3>
+
+        <p className="mt-2 text-xs text-muted-foreground">
+          Curated by{" "}
+          <span className="font-medium text-foreground/85">{vendorDisplay}</span>
+        </p>
+
+        <div className="mt-auto pt-5">
+          <div className="flex items-end justify-between border-t border-border/70 pt-4">
+            <div>
+              <span className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                Starting from
+              </span>
+              <span className="font-serif text-2xl font-medium text-foreground">
+                {formatCurrency(service.price)}
+              </span>
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-foreground transition-colors group-hover:text-primary">
+              <span>View</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>
           </div>
-
-          <button
-            type="button"
-            onClick={handleViewDetails}
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-all hover:gap-3 hover:text-foreground cursor-pointer"
-          >
-            <span>View Details</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
         </div>
       </div>
     </article>
