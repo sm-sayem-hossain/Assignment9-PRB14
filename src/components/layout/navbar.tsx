@@ -94,22 +94,23 @@ export function Navbar() {
             <div className="h-9 w-28 animate-pulse rounded-md bg-muted" />
           ) : user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex cursor-pointer items-center gap-3 rounded-full py-1.5 pl-1.5 pr-3 text-left transition-colors hover:bg-[#ECEFE9]/75 focus:outline-none">
-                <Avatar className="h-9 w-9">
+              <DropdownMenuTrigger className="group relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-full py-1.5 pl-1.5 pr-3 text-left focus:outline-none">
+                <span className="absolute -inset-[1px] translate-x-full bg-[#1E352D] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+                <Avatar className="relative z-10 h-9 w-9">
                   <AvatarImage src={user.image} alt={user.name} />
-                  <AvatarFallback className="bg-[#1E352D]/10 text-xs font-semibold text-[#1E352D]">
+                  <AvatarFallback className="bg-[#1E352D]/10 text-xs font-semibold text-[#1E352D] transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
-                <div className="hidden text-left lg:block">
-                  <p className="text-sm font-medium leading-none text-foreground">
+                <div className="relative z-10 hidden text-left lg:block">
+                  <p className="text-sm font-medium leading-none text-foreground transition-colors duration-300 group-hover:text-white">
                     {user.name}
                   </p>
-                  <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#5B6049]">
+                  <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#5B6049] transition-colors duration-300 group-hover:text-[#D7E2C8]">
                     {user.role}
                   </p>
                 </div>
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                <ChevronDown className="relative z-10 h-4 w-4 text-muted-foreground transition-colors duration-300 group-hover:text-white" />
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"

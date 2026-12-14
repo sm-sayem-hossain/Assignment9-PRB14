@@ -81,10 +81,13 @@ export function Footer() {
               <button
                 type="submit"
                 disabled={subscribing}
-                className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D7E2C8] px-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#1E352D] transition-colors hover:bg-white disabled:opacity-60"
+                className="group relative inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#D7E2C8] px-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#1E352D] disabled:opacity-60"
               >
-                <span>{subscribing ? "Saving..." : "Subscribe"}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span className="absolute -inset-[1px] translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+                <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+                  {subscribing ? "Saving..." : "Subscribe"}
+                </span>
+                <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
               </button>
             </form>
           </div>

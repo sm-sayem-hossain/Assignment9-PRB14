@@ -143,7 +143,7 @@ export default function HomePage() {
                 href="#how-it-works"
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#181B19]"
               >
-                <span className="absolute inset-0 -translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+                <span className="absolute -inset-[1px] translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
                 <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
                   How it works
                 </span>
@@ -378,11 +378,14 @@ export default function HomePage() {
                 href="/services"
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "inline-flex h-12 items-center gap-2 rounded-full bg-[#D7E2C8] px-8 text-xs font-semibold uppercase tracking-[0.18em] text-[#1E352D] shadow-none transition-colors hover:bg-white"
+                  "group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-[#D7E2C8] px-8 text-xs font-semibold uppercase tracking-[0.18em] text-[#1E352D] shadow-none"
                 )}
               >
-                <span>Start Exploring Services</span>
-                <ArrowRight className="h-4 w-4" />
+                <span className="absolute -inset-[1px] translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+                <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+                  Start Exploring Services
+                </span>
+                <ArrowRight className="relative z-10 h-4 w-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
               </Link>
             </EditorialReveal>
           </div>

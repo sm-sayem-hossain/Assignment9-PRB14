@@ -71,9 +71,10 @@ export function ServiceCard({ service }: { service: WeddingService }) {
             </p>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#1E352D] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-300 group-hover:bg-[#5B6049]">
-            <span>Details</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <span className="relative inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-lg bg-[#1E352D] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
+            <span className="absolute -inset-[1px] translate-x-full bg-[#5B6049] transition-transform duration-300 ease-out group-hover:translate-x-0" />
+            <span className="relative z-10">Details</span>
+            <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>
       </div>
