@@ -91,6 +91,26 @@ const BASE_ITEMS: GalleryItem[] = [
     alt: "Bridal gown & tailoring",
     category: "Wedding Fashion",
   },
+  {
+    src: "/images/hero-wedding.jpg",
+    alt: "Garden ceremony vows",
+    category: "Wedding Venues",
+  },
+  {
+    src: "/images/cat-decoration.jpg",
+    alt: "Floral stage centerpiece",
+    category: "Decoration & Florist",
+  },
+  {
+    src: "/images/service-bouquet.jpg",
+    alt: "Handcrafted wedding bouquet",
+    category: "Decoration & Florist",
+  },
+  {
+    src: "/images/cat-venues.jpg",
+    alt: "Courtyard wedding dining",
+    category: "Wedding Venues",
+  },
 ];
 
 export function HeroCurvedGallery() {
@@ -114,11 +134,11 @@ export function HeroCurvedGallery() {
         const isMobile = w < 640;
         const isTablet = w >= 640 && w < 1024;
 
-        // True concave cylinder geometry: dramatic center-to-edge perspective depth
-        const radius = isMobile ? 440 : isTablet ? 650 : 860;
-        const camZ = isMobile ? 140 : isTablet ? 235 : 330;
-        const cardWidth = isMobile ? 140 : isTablet ? 185 : 225;
-        const gapAngleDeg = isMobile ? 1.8 : 1.5;
+        // Deep concave cylinder: tiny center cards, tall vertical outer cards
+        const radius = isMobile ? 420 : isTablet ? 580 : 760;
+        const camZ = isMobile ? 95 : isTablet ? 155 : 220;
+        const cardWidth = isMobile ? 104 : isTablet ? 132 : 155;
+        const gapAngleDeg = isMobile ? 1.5 : 1.3;
         const cardArcDeg = ((cardWidth / radius) * 180) / Math.PI;
         const stepDeg = cardArcDeg + gapAngleDeg;
 
@@ -141,10 +161,10 @@ export function HeroCurvedGallery() {
           const theta = -rel * stepDeg;
           const absTheta = Math.abs(theta);
 
-          // Hide cards wrapping around the back edge (> 83deg)
-          const visible = absTheta < 83;
+          // Hide cards wrapping around the back edge (> 86deg)
+          const visible = absTheta < 86;
           const opacity =
-            absTheta > 75 ? Math.max(0, 1 - (absTheta - 75) / 8) : 1;
+            absTheta > 79 ? Math.max(0, 1 - (absTheta - 79) / 7) : 1;
 
           el.style.width = `${cardWidth}px`;
           el.style.transform = `translate3d(-50%, -50%, ${camZ}px) rotateY(${theta}deg) translateZ(${-radius}px)`;
@@ -170,9 +190,9 @@ export function HeroCurvedGallery() {
       onMouseLeave={() => {
         pausedRef.current = false;
       }}
-      className="relative mx-auto h-[310px] w-full overflow-hidden sm:h-[400px] lg:h-[480px]"
+      className="relative mx-auto h-[300px] w-full overflow-hidden sm:h-[380px] lg:h-[460px]"
       style={{
-        perspective: "440px",
+        perspective: "320px",
         perspectiveOrigin: "50% 50%",
       }}
     >
@@ -182,13 +202,13 @@ export function HeroCurvedGallery() {
       >
         {BASE_ITEMS.map((item, idx) => (
           <Link
-            key={item.src}
+            key={`${item.src}-${idx}`}
             ref={(el) => {
               cardRefs.current[idx] = el;
             }}
             href={`/services?category=${encodeURIComponent(item.category)}`}
             aria-label={item.alt}
-            className="group absolute left-1/2 top-1/2 aspect-[4/4.6] overflow-hidden rounded-none bg-muted will-change-transform"
+            className="group absolute left-1/2 top-1/2 aspect-[3/4.4] overflow-hidden rounded-none bg-muted will-change-transform"
           >
             <Image
               src={item.src}
