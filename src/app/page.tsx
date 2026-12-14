@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { CategoryMorphShowcase } from "@/components/home/category-morph-showcase";
+import { HeroCurvedGallery } from "@/components/home/hero-curved-gallery";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ServiceCard } from "@/components/shared/service-card";
@@ -24,6 +26,8 @@ import {
 import type { WeddingService } from "@/types";
 
 export default function HomePage() {
+  const router = useRouter();
+  const [heroQuery, setHeroQuery] = useState("");
   const [featuredServices, setFeaturedServices] = useState<WeddingService[]>([]);
   const [loadingServices, setLoadingServices] = useState(true);
   const [platformStats, setPlatformStats] = useState<{
@@ -80,169 +84,144 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero — Premium Editorial Split */}
-        <section className="relative overflow-hidden bg-background">
+        {/* Hero — Centered Editorial + 3D Curved Perspective Gallery */}
+        <section className="relative overflow-hidden bg-background pb-16 pt-10 lg:pb-24 lg:pt-14">
           {/* Soft ambient background */}
           <div
             className="pointer-events-none absolute inset-0"
             aria-hidden="true"
             style={{
               background:
-                "radial-gradient(60% 50% at 85% 20%, rgba(91,96,73,0.08) 0%, rgba(91,96,73,0) 70%), radial-gradient(50% 40% at 0% 100%, rgba(215,226,200,0.30) 0%, rgba(215,226,200,0) 70%)",
+                "radial-gradient(55% 45% at 50% 18%, rgba(91,96,73,0.08) 0%, rgba(91,96,73,0) 70%), radial-gradient(45% 40% at 50% 85%, rgba(215,226,200,0.22) 0%, rgba(215,226,200,0) 70%)",
             }}
           />
 
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-12 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-32 lg:pt-20">
-            {/* Left: Copy */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
+          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="font-serif text-4xl font-light leading-[1.06] tracking-tight text-foreground sm:text-6xl lg:text-[4.5rem]"
             >
-              <div className="flex items-center gap-3">
-                <span className="h-px w-10 bg-primary/60" />
-                <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-primary">
-                  Wedding Planning Platform
-                </p>
-              </div>
-
-              <h1 className="mt-7 font-serif text-5xl font-light leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-[5.25rem]">
-                Your wedding,
-                <br />
-                curated with{" "}
-                <span className="italic text-primary">grace.</span>
-              </h1>
-
-              <p className="mt-7 max-w-md text-base leading-relaxed text-muted-foreground">
-                Discover vetted photographers, venues, decorators and more.
-                Compare proposals, book with confidence and plan every detail in
-                one calm place.
-              </p>
-
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/services"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "group inline-flex h-12 items-center gap-2 rounded-full bg-[#1E352D] px-8 text-xs font-medium uppercase tracking-[0.18em] text-white shadow-[0_14px_32px_-14px_rgba(30,53,45,0.55)] transition-colors hover:bg-[#5B6049]"
-                  )}
-                >
-                  <span>Explore Services</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  href="#how-it-works"
-                  className="inline-flex h-12 items-center rounded-full border border-foreground/20 px-8 text-xs font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-primary hover:text-primary"
-                >
-                  How it works
-                </Link>
-              </div>
-
-              {/* Stats */}
-              <div className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-foreground/10 pt-8">
-                {[
-                  {
-                    value: platformStats ? String(platformStats.vendors) : "0",
-                    label: "Vendors",
-                  },
-                  {
-                    value: platformStats ? String(platformStats.services) : "0",
-                    label: "Services",
-                  },
-                  {
-                    value: platformStats ? String(platformStats.bookings) : "0",
-                    label: "Bookings",
-                  },
-                ].map((stat, idx) => (
-                  <div key={stat.label}>
-                    {loadingStats ? (
-                      <Skeleton className="h-9 w-12 rounded-md bg-[#E4E7DF]" />
-                    ) : (
-                      <motion.p
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: 0.45,
-                          delay: idx * 0.08,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="font-serif text-3xl font-medium text-foreground"
-                      >
-                        {stat.value}
-                      </motion.p>
-                    )}
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Right: Image composition */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto h-[520px] w-full max-w-xl sm:h-[620px] lg:col-span-6 lg:max-w-none"
-            >
-              {/* Offset arch outline */}
-              <div className="absolute right-0 top-0 h-[88%] w-[78%] translate-x-3 translate-y-3 rounded-t-[999px] rounded-b-2xl border border-primary/35" />
-
-              {/* Main arch image */}
-              <div className="absolute right-0 top-0 h-[88%] w-[78%] overflow-hidden rounded-t-[999px] rounded-b-2xl bg-muted shadow-[0_30px_70px_-30px_rgba(30,27,24,0.4)]">
-                <Image
-                  src="/images/hero-wedding.jpg"
-                  alt="Romantic wedding ceremony in a sunlit garden"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 80vw, 560px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-              </div>
-
-              {/* Secondary overlapping image */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute bottom-0 left-0 aspect-[4/5] w-[42%] overflow-hidden rounded-2xl border-[6px] border-background bg-muted shadow-[0_24px_50px_-20px_rgba(30,27,24,0.4)]"
-              >
-                <Image
-                  src="/images/why-choose.jpg"
-                  alt="Elegant wedding reception decor"
-                  fill
-                  sizes="(max-width: 1024px) 40vw, 240px"
-                  className="object-cover"
-                />
-              </motion.div>
-
-              {/* Floating rating card */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 top-12 rounded-2xl border border-white/70 bg-white/85 px-5 py-4 shadow-[0_20px_40px_-20px_rgba(30,27,24,0.28)] backdrop-blur-md sm:left-[-1.5rem]"
-              >
-                <div className="flex items-center gap-1 text-[#C59B47]">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                </div>
-                <p className="mt-2 font-serif text-lg leading-tight text-foreground">
-                  Loved by couples
-                </p>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  Trusted wedding vendors
-                </p>
-              </motion.div>
-            </motion.div>
+              One platform.
+              <br />
+              Every{" "}
+              <span className="italic font-normal text-primary">
+                wedding detail.
+              </span>
+            </motion.h1>
           </div>
 
-          {/* Floating feature bar */}
-          <div className="relative z-10 mx-auto -mt-12 max-w-6xl px-6 pb-16 lg:-mt-16 lg:px-10">
+          {/* 3D Curved Perspective Carousel */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 mt-8 sm:mt-10"
+          >
+            <HeroCurvedGallery />
+          </motion.div>
+
+          {/* Centered Subtitle + Dark Search Prompt Bar + Live Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 mx-auto mt-8 max-w-2xl px-6 text-center sm:mt-10"
+          >
+            <p className="mx-auto max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Discover vetted photographers, venues, decorators and more.
+              Compare proposals, book with confidence and plan every detail in
+              one calm place.
+            </p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const trimmed = heroQuery.trim();
+                router.push(
+                  trimmed
+                    ? `/services?search=${encodeURIComponent(trimmed)}`
+                    : "/services"
+                );
+              }}
+              className="mx-auto mt-7 flex max-w-md items-center gap-2 rounded-2xl bg-[#181B19] p-2 pl-4 shadow-[0_22px_50px_-20px_rgba(24,27,25,0.45)]"
+            >
+              <Search className="h-4 w-4 shrink-0 text-white/50" />
+              <input
+                type="text"
+                value={heroQuery}
+                onChange={(e) => setHeroQuery(e.target.value)}
+                placeholder="Search venues, florists, photographers..."
+                className="w-full bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Search wedding services"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-white text-[#181B19] transition-colors hover:bg-[#ECEFE9]"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+
+            {/* Quick Links & Live Platform Stats */}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-6 text-xs font-medium uppercase tracking-[0.18em] text-foreground/75">
+              <Link
+                href="/services"
+                className="transition-colors hover:text-primary"
+              >
+                Explore Services →
+              </Link>
+              <Link
+                href="#how-it-works"
+                className="transition-colors hover:text-primary"
+              >
+                How It Works
+              </Link>
+            </div>
+
+            <div className="mx-auto mt-9 grid max-w-md grid-cols-3 gap-6 border-t border-foreground/10 pt-6">
+              {[
+                {
+                  value: platformStats ? String(platformStats.vendors) : "0",
+                  label: "Vendors",
+                },
+                {
+                  value: platformStats ? String(platformStats.services) : "0",
+                  label: "Services",
+                },
+                {
+                  value: platformStats ? String(platformStats.bookings) : "0",
+                  label: "Bookings",
+                },
+              ].map((stat, idx) => (
+                <div key={stat.label}>
+                  {loadingStats ? (
+                    <Skeleton className="mx-auto h-8 w-10 rounded-md bg-[#E4E7DF]" />
+                  ) : (
+                    <motion.p
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="font-serif text-2xl font-medium text-foreground sm:text-3xl"
+                    >
+                      {stat.value}
+                    </motion.p>
+                  )}
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Feature bar */}
+          <div className="relative z-10 mx-auto mt-14 max-w-6xl px-6 lg:px-10">
             <AnimatedContent
               distance={45}
               direction="vertical"
