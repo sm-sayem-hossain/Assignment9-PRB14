@@ -114,10 +114,10 @@ export function HeroCurvedGallery() {
         const isMobile = w < 640;
         const isTablet = w >= 640 && w < 1024;
 
-        // True concave cylinder geometry: cards sit on the inner wall of a cylinder
-        const radius = isMobile ? 420 : isTablet ? 620 : 820;
-        const camZ = isMobile ? 160 : isTablet ? 270 : 400;
-        const cardWidth = isMobile ? 128 : isTablet ? 164 : 194;
+        // True concave cylinder geometry: dramatic center-to-edge perspective depth
+        const radius = isMobile ? 440 : isTablet ? 650 : 860;
+        const camZ = isMobile ? 140 : isTablet ? 235 : 330;
+        const cardWidth = isMobile ? 140 : isTablet ? 185 : 225;
         const gapAngleDeg = isMobile ? 1.8 : 1.5;
         const cardArcDeg = ((cardWidth / radius) * 180) / Math.PI;
         const stepDeg = cardArcDeg + gapAngleDeg;
@@ -141,10 +141,10 @@ export function HeroCurvedGallery() {
           const theta = -rel * stepDeg;
           const absTheta = Math.abs(theta);
 
-          // Hide cards wrapping around the back edge (> 86deg)
-          const visible = absTheta < 84;
+          // Hide cards wrapping around the back edge (> 83deg)
+          const visible = absTheta < 83;
           const opacity =
-            absTheta > 74 ? Math.max(0, 1 - (absTheta - 74) / 10) : 1;
+            absTheta > 75 ? Math.max(0, 1 - (absTheta - 75) / 8) : 1;
 
           el.style.width = `${cardWidth}px`;
           el.style.transform = `translate3d(-50%, -50%, ${camZ}px) rotateY(${theta}deg) translateZ(${-radius}px)`;
@@ -170,9 +170,9 @@ export function HeroCurvedGallery() {
       onMouseLeave={() => {
         pausedRef.current = false;
       }}
-      className="relative mx-auto h-[260px] w-full overflow-hidden sm:h-[330px] lg:h-[390px]"
+      className="relative mx-auto h-[310px] w-full overflow-hidden sm:h-[400px] lg:h-[480px]"
       style={{
-        perspective: "560px",
+        perspective: "440px",
         perspectiveOrigin: "50% 50%",
       }}
     >
