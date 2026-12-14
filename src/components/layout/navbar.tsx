@@ -51,7 +51,7 @@ export function Navbar() {
       .toUpperCase() || "WP";
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
         {/* Brand */}
         <Link
@@ -160,7 +160,7 @@ export function Navbar() {
                 href="/sign-up"
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "h-10 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+                  "h-10 rounded-full bg-[#1E352D] px-6 text-xs font-medium uppercase tracking-[0.14em] text-white shadow-none transition-colors hover:bg-[#5B6049]"
                 )}
               >
                 Sign Up
