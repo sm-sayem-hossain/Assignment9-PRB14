@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
+import { CategoryMorphShowcase } from "@/components/home/category-morph-showcase";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ServiceCard } from "@/components/shared/service-card";
@@ -15,7 +16,6 @@ import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiRequest } from "@/lib/api";
 import {
-  CATEGORY_DETAILS,
   HERO_FEATURES,
   HOW_IT_WORKS_STEPS,
   SEED_SERVICES,
@@ -298,46 +298,7 @@ export default function HomePage() {
             </Link>
           </EditorialReveal>
 
-          <AnimatedContent
-            distance={70}
-            direction="vertical"
-            duration={0.8}
-            ease="power3.out"
-            stagger={0.08}
-            threshold={0.1}
-            className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {CATEGORY_DETAILS.map((cat) => (
-              <div key={cat.title}>
-                <Link
-                  href={`/services?category=${encodeURIComponent(cat.title)}`}
-                  className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
-                >
-                  <Image
-                    src={cat.image}
-                    alt={cat.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B18]/85 via-[#1E1B18]/25 to-transparent transition-opacity duration-500" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-white">
-                    <div>
-                      <h3 className="font-serif text-[1.65rem] font-normal leading-tight text-white">
-                        {cat.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-white/80">
-                        {cat.subtitle}
-                      </p>
-                    </div>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-all duration-300 group-hover:bg-primary group-hover:text-white">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </Link>
-              </div>
-            ))}
-          </AnimatedContent>
+          <CategoryMorphShowcase />
         </section>
 
         {/* Dynamic Section 1: Featured Wedding Services */}
