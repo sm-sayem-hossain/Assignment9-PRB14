@@ -80,13 +80,13 @@ export function HeroCurvedGallery() {
       const container = containerRef.current;
       if (container) {
         const containerWidth = container.clientWidth;
-        const cardWidth = containerWidth < 640 ? 150 : containerWidth < 1024 ? 185 : 215;
-        const gap = containerWidth < 640 ? 14 : 20;
-        const stride = cardWidth + gap;
+        const cardWidth =
+          containerWidth < 640 ? 136 : containerWidth < 1024 ? 170 : 196;
+        const stride = cardWidth * 1.02;
         const totalWidth = stride * GALLERY_ITEMS.length;
 
         if (!pausedRef.current) {
-          offset = (offset + dt * 36) % totalWidth;
+          offset = (offset + dt * 42) % totalWidth;
         }
 
         const halfWidth = containerWidth / 2;
@@ -100,19 +100,32 @@ export function HeroCurvedGallery() {
           while (rawX < -totalWidth / 2) rawX += totalWidth;
           while (rawX > totalWidth / 2) rawX -= totalWidth;
 
-          // Normalized distance from center (-1 to +1 at viewport edges)
+          // Normalized progress (-1 to +1 at viewport edges)
           const norm = rawX / Math.max(halfWidth, 1);
-          const absNorm = Math.min(Math.abs(norm), 1.35);
+          const absNorm = Math.min(Math.abs(norm), 1.45);
 
-          // Concave arc: smaller in center, larger & curved inward at edges
-          const scale = 0.72 + Math.pow(absNorm, 1.45) * 0.44;
-          const rotateY = -norm * 26;
-          const translateZ = Math.pow(absNorm, 1.4) * 90 - 40;
-          const zIndex = Math.round(absNorm * 30);
-          const opacity = absNorm > 1.28 ? Math.max(0, 1 - (absNorm - 1.28) * 6) : 1;
+          // Nonlinear X mapping so tightly packed small center cards & large outer cards almost touch
+          const curvedNorm =
+            Math.sign(norm) *
+            (Math.pow(absNorm, 1.38) * 0.78 + absNorm * 0.24);
+          const visualX = curvedNorm * halfWidth;
+
+          // Huge size difference: ~0.52 in center -> ~1.38 at outer edges
+          const scale = 0.52 + Math.pow(absNorm, 1.45) * 0.84;
+          const rotateY = -norm * 28;
+          const translateZ = Math.pow(absNorm, 1.4) * 110 - 60;
+          const zIndex = Math.round(absNorm * 40);
+
+          // Smooth side motion blur on outer edge cards
+          const edgeBlur =
+            absNorm > 0.72 ? Math.min((absNorm - 0.72) * 7.5, 4.5) : 0;
+          const opacity =
+            absNorm > 1.25 ? Math.max(0, 1 - (absNorm - 1.25) * 5) : 1;
 
           el.style.width = `${cardWidth}px`;
-          el.style.transform = `translate3d(${rawX - cardWidth / 2}px, -50%, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+          el.style.transform = `translate3d(${visualX - cardWidth / 2}px, -50%, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+          el.style.filter =
+            edgeBlur > 0.1 ? `blur(${edgeBlur.toFixed(1)}px)` : "none";
           el.style.zIndex = String(zIndex);
           el.style.opacity = String(opacity);
         });
@@ -134,10 +147,14 @@ export function HeroCurvedGallery() {
       onMouseLeave={() => {
         pausedRef.current = false;
       }}
-      className="relative mx-auto h-[250px] w-full overflow-hidden sm:h-[310px] lg:h-[350px]"
+      className="relative mx-auto h-[290px] w-full overflow-hidden sm:h-[360px] lg:h-[410px]"
       style={{
         perspective: "1100px",
         perspectiveOrigin: "50% 50%",
+        maskImage:
+          "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
+        WebkitMaskImage:
+          "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
       }}
     >
       <div className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
