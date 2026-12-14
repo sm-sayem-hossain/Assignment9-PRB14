@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import "./globals.css";
@@ -17,6 +17,12 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
+});
+
 export const metadata: Metadata = {
   title: "WedPlan — Curated Wedding Planning & Artisan Vendors",
   description:
@@ -29,11 +35,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${jakarta.variable} ${greatVibes.variable}`}>
       <body className="min-h-screen bg-background text-foreground flex flex-col">
         <AuthProvider>
           {children}
-          <Toaster position="top-right" richColors />
+          <Toaster position="top-right" />
         </AuthProvider>
       </body>
     </html>
