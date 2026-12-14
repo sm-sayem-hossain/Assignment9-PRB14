@@ -19,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { apiRequest } from "@/lib/api";
 import {
   CATEGORY_DETAILS,
+  HERO_FEATURES,
   HOW_IT_WORKS_STEPS,
   SEED_SERVICES,
   WHY_CHOOSE_POINTS,
@@ -63,91 +64,134 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero Banner Section — Centered Arched Editorial Frame */}
-        <section className="relative overflow-hidden bg-background px-4 pb-16 pt-8 sm:px-6 lg:px-10 lg:pb-24 lg:pt-10">
+        {/* Hero Banner Section — Invitation-Style Arched Card */}
+        <section className="relative overflow-hidden bg-background px-4 pb-10 pt-8 sm:px-6 lg:px-10 lg:pb-14 lg:pt-10">
           <div className="relative mx-auto max-w-5xl">
-            {/* Arched Invitation Frame */}
-            <div className="relative overflow-hidden rounded-t-[140px] rounded-b-[48px] bg-[#F4F0E8] px-6 pb-48 pt-16 text-center shadow-[0_24px_70px_-30px_rgba(45,36,38,0.14)] sm:rounded-t-[200px] sm:px-12 sm:pb-56 sm:pt-20">
-              {/* Scenic Garden Background fading softly into the lower half */}
-              <div className="pointer-events-none absolute inset-0">
+            {/* Arched Card + Orchid Corners */}
+            <div className="relative">
+              <div className="relative overflow-hidden rounded-t-[150px] rounded-b-[44px] bg-[#F4F0E8] px-6 pb-16 pt-16 text-center shadow-[0_24px_70px_-30px_rgba(45,36,38,0.14)] sm:rounded-t-[220px] sm:px-12 sm:pb-20 sm:pt-20">
+                {/* Scenic Garden Background */}
+                <div className="pointer-events-none absolute inset-0">
+                  <Image
+                    src="/images/hero-wedding.jpg"
+                    alt="Romantic wedding ceremony in a sunlit garden"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 1024px"
+                    className="object-cover object-bottom opacity-80"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #F4F0E8 0%, rgba(244,240,232,0.96) 34%, rgba(244,240,232,0.66) 60%, rgba(244,240,232,0.18) 100%)",
+                    }}
+                  />
+                </div>
+
+                {/* Left Stacked Editorial Caps */}
+                <div className="pointer-events-none absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-start gap-1 lg:flex xl:left-8">
+                  {["Beautiful", "People", "Beautiful", "Places", "Brighter", "Together"].map(
+                    (word) => (
+                      <span
+                        key={word}
+                        className="text-[11px] font-medium uppercase tracking-[0.28em] text-foreground/55"
+                      >
+                        {word}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                {/* Right Handwritten Script */}
+                <div className="pointer-events-none absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 rotate-3 lg:block xl:right-8">
+                  <p className="font-script text-4xl leading-tight text-sage">
+                    Good People
+                    <br />
+                    Brighter Days
+                  </p>
+                </div>
+
+                {/* Centered Invitation Copy */}
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative z-10 mx-auto max-w-2xl"
+                >
+                  <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
+                    Together with Great Joy
+                  </p>
+                  <p className="mt-5 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                    Curated for your wedding day
+                  </p>
+                  <h1 className="mt-5 font-serif text-6xl font-normal leading-[1.02] tracking-tight text-foreground sm:text-7xl lg:text-8xl">
+                    Wed<span className="italic text-primary">Plan</span>
+                  </h1>
+                  <p className="mt-6 text-xs font-medium uppercase tracking-[0.3em] text-foreground/75">
+                    Discover · Plan · Celebrate
+                  </p>
+                  <div className="mx-auto mt-5 h-px w-14 bg-foreground/30" />
+                  <p className="mt-5 text-xs font-medium uppercase tracking-[0.3em] text-foreground/75">
+                    A Wedding Planning Platform
+                  </p>
+                  <div className="mt-9 flex justify-center">
+                    <Link
+                      href="/services"
+                      className={cn(
+                        buttonVariants({ size: "lg" }),
+                        "inline-flex h-11 items-center gap-2 rounded-full bg-[#5B6049] px-8 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] shadow-none hover:bg-[#4B503B]"
+                      )}
+                    >
+                      <span>Explore Wedding Services</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Bottom-Left Blush Orchid Cluster */}
+              <div className="pointer-events-none absolute -bottom-8 -left-6 z-20 w-44 sm:-bottom-10 sm:-left-10 sm:w-64 lg:w-72">
                 <Image
-                  src="/images/hero-wedding.jpg"
-                  alt="Romantic wedding ceremony in a sunlit garden"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="object-cover object-bottom opacity-80"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, #F4F0E8 0%, rgba(244,240,232,0.96) 36%, rgba(244,240,232,0.68) 62%, rgba(244,240,232,0.18) 100%)",
-                  }}
+                  src="/images/orchid-corner.png"
+                  alt=""
+                  width={400}
+                  height={400}
+                  className="h-auto w-full select-none"
                 />
               </div>
 
-              {/* Centered Editorial Copy */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 mx-auto max-w-2xl"
-              >
-                <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
-                  Curated Wedding Collective
-                </p>
-                <h1 className="mt-4 font-serif text-5xl font-normal leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-[4.25rem]">
-                  Every love story deserves a{" "}
-                  <span className="italic text-primary">timeless</span>{" "}
-                  celebration
-                </h1>
-                <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Discover heritage venues, editorial photographers, bespoke
-                  florists, and culinary artisans for your wedding day.
-                </p>
+              {/* Bottom-Right Mirrored Blush Orchid Cluster */}
+              <div className="pointer-events-none absolute -bottom-8 -right-6 z-20 w-44 sm:-bottom-10 sm:-right-10 sm:w-64 lg:w-72">
+                <Image
+                  src="/images/orchid-corner.png"
+                  alt=""
+                  width={400}
+                  height={400}
+                  className="h-auto w-full -scale-x-100 select-none"
+                />
+              </div>
+            </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                  <Link
-                    href="/services"
-                    className={cn(
-                      buttonVariants({ size: "lg" }),
-                      "inline-flex h-11 items-center gap-2 rounded-full bg-[#5B6049] px-7 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] shadow-none hover:bg-[#4B503B]"
-                    )}
-                  >
-                    <span>Explore Wedding Services</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link
-                    href="/sign-up"
-                    className="inline-flex h-11 items-center px-4 text-xs font-medium uppercase tracking-[0.16em] text-foreground/80 transition-colors hover:text-primary"
-                  >
-                    Join as a Vendor
-                  </Link>
+            {/* Feature Strip */}
+            <div className="relative z-20 mt-10 grid grid-cols-2 gap-y-8 rounded-2xl border border-[#EAE2D7] bg-white/75 px-6 py-8 backdrop-blur-sm sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-[#EAE2D7] sm:px-2">
+              {HERO_FEATURES.map((feature) => (
+                <div
+                  key={feature.title}
+                  className="flex flex-col items-center gap-3 px-4 text-center"
+                >
+                  <feature.icon
+                    className="h-6 w-6 text-primary"
+                    strokeWidth={1.25}
+                  />
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground">
+                    {feature.title}
+                  </p>
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                    {feature.subtitle}
+                  </p>
                 </div>
-              </motion.div>
-            </div>
-
-            {/* Bottom-Left Blush Orchid Cluster */}
-            <div className="pointer-events-none absolute -bottom-8 -left-6 z-20 w-44 sm:-bottom-10 sm:-left-10 sm:w-64 lg:w-72">
-              <Image
-                src="/images/orchid-corner.png"
-                alt=""
-                width={400}
-                height={400}
-                className="h-auto w-full select-none"
-              />
-            </div>
-
-            {/* Bottom-Right Mirrored Blush Orchid Cluster */}
-            <div className="pointer-events-none absolute -bottom-8 -right-6 z-20 w-44 sm:-bottom-10 sm:-right-10 sm:w-64 lg:w-72">
-              <Image
-                src="/images/orchid-corner.png"
-                alt=""
-                width={400}
-                height={400}
-                className="h-auto w-full -scale-x-100 select-none"
-              />
+              ))}
             </div>
           </div>
         </section>
