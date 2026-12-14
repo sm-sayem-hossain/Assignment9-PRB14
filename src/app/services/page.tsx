@@ -142,14 +142,14 @@ function BrowseServicesContent() {
           </p>
 
           {/* Clean Filter Bar */}
-          <div className="mt-10 grid gap-4 rounded-lg bg-card p-5 shadow-[0_10px_35px_-15px_rgba(45,36,38,0.08)] md:grid-cols-12">
+          <div className="mt-10 grid gap-3.5 rounded-2xl bg-card p-4 shadow-[0_18px_46px_-26px_rgba(24,27,25,0.14)] md:grid-cols-12">
             <div className="relative md:col-span-5">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by service name, studio, or style..."
-                className="h-11 bg-background pl-10 text-sm"
+                className="h-11 w-full rounded-xl border-transparent bg-[#F5F6F3] pl-10 text-sm focus-visible:border-primary/40"
                 aria-label="Search services"
               />
             </div>
@@ -159,8 +159,12 @@ function BrowseServicesContent() {
                 value={selectedCategory}
                 onValueChange={(v) => v && setSelectedCategory(v)}
               >
-                <SelectTrigger className="h-11 bg-background text-sm">
-                  <SelectValue placeholder="All Categories" />
+                <SelectTrigger className="!h-11 w-full rounded-xl border-transparent bg-[#F5F6F3] px-3.5 text-sm">
+                  <SelectValue>
+                    {selectedCategory === "all"
+                      ? "All Categories"
+                      : selectedCategory}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Categories</SelectItem>
@@ -178,8 +182,12 @@ function BrowseServicesContent() {
                 value={selectedLocation}
                 onValueChange={(v) => v && setSelectedLocation(v)}
               >
-                <SelectTrigger className="h-11 bg-background text-sm">
-                  <SelectValue placeholder="All Locations" />
+                <SelectTrigger className="!h-11 w-full rounded-xl border-transparent bg-[#F5F6F3] px-3.5 text-sm">
+                  <SelectValue>
+                    {selectedLocation === "all"
+                      ? "All Locations"
+                      : selectedLocation}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Locations</SelectItem>
@@ -195,10 +203,16 @@ function BrowseServicesContent() {
             <div className="md:col-span-2">
               <Select
                 value={sortBy}
-                onValueChange={(val) => setSortBy(val as SortOption)}
+                onValueChange={(val) => val && setSortBy(val as SortOption)}
               >
-                <SelectTrigger className="h-11 bg-background text-sm">
-                  <SelectValue placeholder="Sort by" />
+                <SelectTrigger className="!h-11 w-full rounded-xl border-transparent bg-[#F5F6F3] px-3.5 text-sm">
+                  <SelectValue>
+                    {sortBy === "price-asc"
+                      ? "Price: Low to High"
+                      : sortBy === "price-desc"
+                        ? "Price: High to Low"
+                        : "Newest First"}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="newest">Newest First</SelectItem>
